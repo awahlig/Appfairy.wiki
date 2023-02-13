@@ -140,11 +140,37 @@ React:
 </IndexView>
 ```
 
+## Adding attributes
+
+Any attributes (other than `af-sock`) added to the proxy are merged with the attributes defined by Webflow to form the final set that is rendered.
+
+Merging means adding new or overriding existing attributes. There's one special case, `className`, which is merged by joining both values.
+
+Webflow:
+
+```html
+<div af-sock="container" id="12345" class="w-container"></div>
+```
+
+React:
+```jsx
+<div af-sock={sock.container} className="box" style={{display: "block"}}></div>
+```
+
+Output:
+```html
+<div class="w-container box" style="display: block"></div>
+```
+
+## Changing content
+
+If a proxy doesn't have content
+
 ## Overriding the type
 
 So far, the element types used in all proxies have been the same as the type created in Webflow. This doesn't have to be the case though.
 
-A prime example is replacing the plain `<a>` links with the [Link}(https://reactrouter.com/en/main/components/link) component from `react-router-dom` package for linking between views without reloading the page.
+A prime example is replacing the plain `<a>` links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) package for linking between views without reloading the page.
 
 Webflow:
 ```html
@@ -156,6 +182,4 @@ React:
 <Link af-sock={sock.home} to="/" />
 ```
 
-## Adding attributes
-
-## Changing content
+When the view is rendered, the merged attributes (from Webflow and proxy) and the content, are then passed to the 
