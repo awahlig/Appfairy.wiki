@@ -170,8 +170,9 @@ This example intercepts the `data-wait` attribute set by Webflow.
 ###### SubmitButton
 ```jsx
 function SubmitButton(props) {
-  return <input {...props}
-    value={props.disabled ? props.value : props["data-wait"]} />;
+  const { value, ...other } = props;
+  return <input {...other}
+    value={props.disabled ? value : props["data-wait"]} />;
 }
 ```
 
