@@ -177,7 +177,7 @@ function SubmitButton(props) {
 
 ###### Result
 ```html
-<input type="submit" data-wait="Loading..." disabled value="Please wait..." />
+<input type="submit" data-wait="Please wait..." disabled value="Please wait..." />
 ```
 
 Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type on it, still needs to be a list of child proxies.
