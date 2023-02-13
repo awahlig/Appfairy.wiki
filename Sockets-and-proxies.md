@@ -200,7 +200,7 @@ It's important to understand that changing the type of a proxy has no influence 
 
 The fact that the `div` has been replaced with `MyContainer` doesn't change the fact that the `nav.home` proxy needs to be specified inside the `nav` proxy.
 
-The entire proxy tree of the current view needs to be resolved and merged before the result is handed off back to React so it can render any components contain within.
+The entire proxy tree of the current view needs to be resolved and merged before the result is handed off back to React so it can render any components contained within.
 
 When `MyContainer` is eventually rendered, its `props.children` will contain the resolved element tree (including both the `home` link and the GitHub link that didn't have a socket).
 
