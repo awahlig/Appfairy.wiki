@@ -4,7 +4,7 @@ The views are located in the `src/views` directory (or a subdirectory of it if a
 
 The view files should never be edited by hand as any changes will be overwritten during the next migration!
 
-## Using the view
+## Using views
 
 Views are used in your own React components to render the UI and add logic to it.
 
