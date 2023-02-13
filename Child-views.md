@@ -39,7 +39,7 @@ function List(props) {
 }
 ```
 
-The socket in the parent is then used to attach this component there. This is also a good place to pass additional props with data down to the child component.
+The socket in the parent view is then used to attach this component there using a proxy. This is also a good place to pass additional props with data down to the child component.
 
 ###### React
 ```jsx
