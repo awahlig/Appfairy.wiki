@@ -71,89 +71,6 @@ This structure must be preserved - `nav` and `nav.home` proxies need to be added
 
 Elements with no sockets cannot be referred to using a proxy. Such elements are always rendered unchanged.
 
-## Repeat modes
-
-By default, the following rules apply:
-
-- Socket elements with missing proxies are rendered unchanged.
-- Adding more than one proxy for a single socket results in an error.
-
-While a good fallback, this behavior is unwanted in certain cases, like implementing a dynamic list of elements or making part of the view conditional. Repeat modes make those possible.
-
-To set a different repeat mode, add an `af-repeat=` attribute to the socket element in Webflow.
-
-The possible values are:
-
-Attribute|No proxy|One proxy|More than one proxy
--|-|-|-
-default|render unchanged|merge proxy|error
-`af-repeat=?`|skip|merge proxy|error
-`af-repeat=*`|skip|merge proxy|merge proxies
-`af-repeat=+`|render unchanged|merge proxy|merge proxies
-`af-repeat=!`|error|merge proxy|error
-
-More detailed explanations:
-
-Value|Explanation
--|-
-render unchanged|Render the element as it was defined in Webflow.
-merge proxy|Customize the element from Webflow using the provided proxy.
-merge proxies|Customize the element from Webflow using each provided proxy and output them as siblings.
-skip|Don't include the element or any of its children in the output at all.
-error|Throw a runtime error.
-
-### Example: Display a heading with username only when a user is logged in
-
-###### Webflow
-```html
-<div>
-  <h1 af-sock="title"
-      af-repeat="?">Foo</h1>
-</div>
-```
-
-###### React
-```jsx
-<IndexView>
-  {loggedIn &&
-    <h1 af-sock={sock.title}>{username}</h1>
-  }
-</IndexView>
-```
-
-###### Result when `loggedIn = false`
-```html
-<div>
-</div>
-```
-
-### Example: Render a list of items
-
-###### Webflow
-```html
-<div>
-  <h1 af-sock="item"
-      af-repeat="*">Foo</h1>
-</div>
-```
-
-###### React
-```jsx
-<IndexView>
-  {titles.map((title, i) =>
-    <h1 af-sock={sock.item} key={i}>{title}</h1>)}
-</IndexView>
-```
-
-###### Result when `titles = ["Foo", "Bar", "Baz"]`
-```html
-<div>
-  <h1>Foo</div>
-  <h1>Bar</div>
-  <h1>Baz</div>
-</div>
-```
-
 ## Adding attributes
 
 Attributes (other than `af-sock`) added to the proxy are merged with the attributes defined by Webflow to form the final set that is rendered.
@@ -263,3 +180,86 @@ Note however that this does not allow the component to handle part of the socket
 The entire proxy tree of the current view is resolved in a single step, before any child components are rendered by React. The content that child components receive in their `props.children` are the already resolved child proxies.
 
 To handle a part of the socket tree in a separate component, use [Child views](Child-views). Child views also use custom proxy types but additionally move part of the socket tree into a separate view.
+
+## Repeat modes
+
+By default, the following rules apply:
+
+- Socket elements with missing proxies are rendered unchanged.
+- Adding more than one proxy for a single socket results in an error.
+
+While a good fallback, this behavior is unwanted in certain cases, like implementing a dynamic list of elements or making part of the view conditional. Repeat modes make those possible.
+
+To set a different repeat mode, add an `af-repeat=` attribute to the socket element in Webflow.
+
+The possible values are:
+
+Attribute|No proxy|One proxy|More than one proxy
+-|-|-|-
+default|render unchanged|merge proxy|error
+`af-repeat=?`|skip|merge proxy|error
+`af-repeat=*`|skip|merge proxy|merge proxies
+`af-repeat=+`|render unchanged|merge proxy|merge proxies
+`af-repeat=!`|error|merge proxy|error
+
+More detailed explanations:
+
+Value|Explanation
+-|-
+render unchanged|Render the element as it was defined in Webflow.
+merge proxy|Customize the element from Webflow using the provided proxy.
+merge proxies|Customize the element from Webflow using each provided proxy and output them as siblings.
+skip|Don't include the element or any of its children in the output at all.
+error|Throw a runtime error.
+
+### Example: Display a heading with username only when a user is logged in
+
+###### Webflow
+```html
+<div>
+  <h1 af-sock="title"
+      af-repeat="?">Foo</h1>
+</div>
+```
+
+###### React
+```jsx
+<IndexView>
+  {loggedIn &&
+    <h1 af-sock={sock.title}>{username}</h1>
+  }
+</IndexView>
+```
+
+###### Result when `loggedIn = false`
+```html
+<div>
+</div>
+```
+
+### Example: Render a list of items
+
+###### Webflow
+```html
+<div>
+  <h1 af-sock="item"
+      af-repeat="*">Foo</h1>
+</div>
+```
+
+###### React
+```jsx
+<IndexView>
+  {titles.map((title, i) =>
+    <h1 af-sock={sock.item} key={i}>{title}</h1>)}
+</IndexView>
+```
+
+###### Result when `titles = ["Foo", "Bar", "Baz"]`
+```html
+<div>
+  <h1>Foo</div>
+  <h1>Bar</div>
+  <h1>Baz</div>
+</div>
+```
