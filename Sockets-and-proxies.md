@@ -51,9 +51,11 @@ Webflow:
 </div>
 ```
 
+It's valid to use the same socket name more than once. However, it should only be done for similar elements as the customizations provided via a proxy will be applied to all of them.
+
 ## Proxies
 
-The elements placed inside a view in React are called proxies. They are used to override the type, add attributes and change content of corresponding HTML elements.
+The elements placed inside a view in React are called proxies. They are used to override the type, add attributes and change content of corresponding HTML elements. They can form nested structures to reflect their location in the view.
 
 ```jsx
 <div af-sock={sock.nav}>
@@ -72,7 +74,7 @@ Elements with no sockets cannot be referred to using a proxy. Such elements are 
 
 ## Repeat modes
 
-By default, the following behavior is enforced:
+By default, the following rules are enforced:
 
 - Adding a proxy for an element with a socket is optional - socket elements with missing proxies are rendered unchanged.
 - Adding more than one proxy for a single socket is an error.
