@@ -220,4 +220,4 @@ Using a custom component gives an even bigger control over how a proxy is render
 
 Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type, needs to be a list of child proxies. When the custom component is rendered, its `props.children` will contain the already rendered child proxies.
 
-To handle a part of the socket tree in a separate component, use [Child views](Child views).
+To handle a part of the socket tree in a separate component, use [Child views](Child-views).
