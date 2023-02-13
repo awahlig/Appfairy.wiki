@@ -135,9 +135,9 @@ Only the content of leaf sockets (elements with no child sockets) can be overrid
 
 ## Overriding the type
 
-So far, the element types (`a`, `div`) used in all proxies have been the same as the types created by Webflow. The type can be changed though.
+So far, the element types (`a`, `div`) used in all proxies have been the same as the types created by Webflow. The type can be freely selected though.
 
-Using a different primitive type is rarely useful but the power comes from using React components.
+Changing `a` or `div` to another primitive type is rarely useful as you might realize, the real power comes from using React components instead.
 
 A prime use case is replacing plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) for linking between views without reloading the page.
 
