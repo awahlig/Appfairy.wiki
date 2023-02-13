@@ -57,6 +57,7 @@ It's valid to use the same socket name more than once. However, it should only b
 
 The elements placed inside a view in React are called proxies. They are used to override the type, add attributes and change content of corresponding HTML elements. They can form nested structures to reflect their location in the view.
 
+###### React
 ```jsx
 <div af-sock={sock.nav}>
   <a af-sock={sock.nav.home}>
@@ -216,7 +217,25 @@ A prime use case is replacing the plain links with the `Link` component from [re
 
 When the view is rendered, the merged attributes and (possibly changed) content are all passed to the selected type. This works out of the box with many existing components.
 
-Using a custom component gives an even bigger control over how a proxy is rendered as the attributes/content from Webflow can be intercepted and further modified here.
+Creating a custom component for this gives an even bigger control over how a proxy is rendered as the attributes/content from Webflow can be intercepted and further modified here.
+
+###### Webflow
+```html
+<input af-sock="submit" type="submit" data-wait="Loading..." />
+```
+
+###### React
+```jsx
+<SubmitButton af-sock={sock.submit} disabled={true} />
+```
+
+###### SubmitButton
+```jsx
+function SubmitButton(props) {
+  return <input {...props}
+    value={props.disabled ? props.value : props["data-wait"]} />;
+}
+```
 
 Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type, needs to be a list of child proxies. When the custom component is rendered, its `props.children` will contain the already rendered child proxies.
 
