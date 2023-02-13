@@ -88,20 +88,20 @@ The possible values are:
 
 Attribute|No proxy|One proxy|More than one proxy
 -|-|-|-
-default|render unchanged|render proxy|error
-`af-repeat=?`|skip|render proxy|error
-`af-repeat=*`|skip|render proxy|render proxies
-`af-repeat=+`|render unchanged|render proxy|render proxies
-`af-repeat=!`|error|render proxy|error
+default|render unchanged|merge proxy|error
+`af-repeat=?`|skip|merge proxy|error
+`af-repeat=*`|skip|merge proxy|merge proxies
+`af-repeat=+`|render unchanged|merge proxy|merge proxies
+`af-repeat=!`|error|merge proxy|error
 
 More detailed explanations:
 
 Value|Explanation
 -|-
 render unchanged|Render the element as it was defined in Webflow.
-render proxy|Customize the element from Webflow using the proxy.
-render proxies|Render multiple elements from Webflow as siblings, customizing each using the provided proxy.
-skip|Don't include the element or any of its children in the render at all.
+merge proxy|Customize the element from Webflow using the proxy.
+merge proxies|Customize the element from Webflow using the proxy multiple times and output them as siblings.
+skip|Don't include the element or any of its children in the output at all.
 error|Throw a runtime error.
 
 ### Example: Display a heading with username only when a user is logged in
