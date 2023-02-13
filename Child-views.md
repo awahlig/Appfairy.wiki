@@ -69,9 +69,9 @@ AboutView.NavbarView
 ContactView.NavbarView
 ```
 
-A single component with navbar logic can then be created in React simply by accepting a view via props instead of hardcoding it.
+These views will be very similar, in particular they will have the same sockets. As such, they could reuse the same logic in React. This can be easily achieved by creating a single React component, `Navbar`, that is using a view provided to it in a prop instead of a hardcoded one.
 
-The page components would then simply need to pass their respective child view to the `Navbar` component.
+The page components would then simply pass their respective child view to that component.
 
 ###### React
 ```jsx
@@ -84,4 +84,4 @@ function About() {
 }
 ```
 
-Hint: when using TypeScript, the type of the view prop could be defined as `typeof IndexView.NavbarView`. TypeScript would then automatically check during compilation, that the view passed in the prop is really compatible (has the same sockets and child views).
+Hint: when using TypeScript, the type of the view prop could be defined as `typeof IndexView.NavbarView`. TypeScript would then automatically check that the view passed in the prop is really compatible (has the same sockets and child views).
