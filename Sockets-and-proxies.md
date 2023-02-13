@@ -237,6 +237,8 @@ function SubmitButton(props) {
 }
 ```
 
-Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type on it, still needs to be a list of child proxies. The entire proxy tree of the current view need to be resolved before any child components are rendered by React. The `props.children` that the child component then receives are the already resolved child proxies.
+Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type on it, still needs to be a list of child proxies.
+
+The entire proxy tree of the current view is resolved in a single step, before any child components are rendered by React. The content that the child components receive in their `props.children` are the already resolved child proxies.
 
 To handle a part of the socket tree in a separate component, use [Child views](Child-views).
