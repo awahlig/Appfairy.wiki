@@ -2,7 +2,7 @@ By default, every migrated page is a single, monolithic view. As the complexity 
 
 This is achieved by adding `af-view="name"` attribute to an element in Webflow.
 
-###### Webflow
+###### Webflow (index)
 ```html
 <div>
   <div af-view="list">
@@ -16,9 +16,9 @@ This is achieved by adding `af-view="name"` attribute to an element in Webflow.
 
 This will create a view called `ListView` (using the same name conversion logic as with page slugs for main views) and move the referenced `div` into it.
 
-The spot in the parent view will be marked by a [socket](Sockets-and-proxies) using the `af-view` name (`list`).
+The spot in the parent view will be marked by a [socket](Sockets-and-proxies) using the `af-view` name (`list` in this case).
 
-Since child views can be nested inside other child views, they are created inside the parent view components (e.g. `IndexView.ListView`).
+Since child views can be nested inside other child views, they are created inside the parent view component (`IndexView.ListView` in this case).
 
 ## Using child views
 
