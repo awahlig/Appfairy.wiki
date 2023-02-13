@@ -55,7 +55,7 @@ It's valid to use the same socket name more than once. However, it should only b
 
 ## Proxies
 
-The elements placed inside a view in React are called proxies. They are used to override the type, add attributes and change content of corresponding HTML elements. They can form nested structures to reflect their location in the view.
+The elements placed inside a view in React are called proxies. They are used to override the type, add attributes and change content of corresponding HTML elements. They form a tree structure reflecting the location of the corresponding sockets in the view.
 
 ###### React
 ```jsx
@@ -67,7 +67,7 @@ The elements placed inside a view in React are called proxies. They are used to 
 </div>
 ```
 
-This nested structure forms namespaces and must be preserved (`nav` and `nav.home` proxies need to be added in order to access the `nav.home.logo` proxy).
+This nested structure must be preserved (`nav` and `nav.home` proxies need to be added in order to access the `nav.home.logo` proxy).
 
 Since the proxies are looked up by the view using their socket names, their ordering (at a given nesting level) does not matter.
 
