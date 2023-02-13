@@ -6,14 +6,14 @@ Such elements can then be customized inside your component using a proxy element
 
 To following example will change the content of a heading before it is rendered.
 
-Webflow:
+###### Webflow
 ```html
 <div>
   <h1 af-sock="example-title">Foo</h1>
 </div>
 ```
 
-React:
+###### React
 ```jsx
 import { IndexView, sock } from "views/IndexView"
 
@@ -26,7 +26,7 @@ export function Index() {
 }
 ```
 
-Result:
+###### Result
 ```html
 <div>
   <h1>Bar</h1>
@@ -41,7 +41,7 @@ Socket names set in Webflow should have a `socket-name` slug form. This is autom
 
 Socket names should be kept short. As the sockets can be nested, related elements should be grouped together in a parent socket. The type of the element (link, image) should generally not be part of the name.
 
-Webflow:
+###### Webflow
 ```html
 <div af-sock="nav">
   <a af-sock="home">
@@ -105,7 +105,7 @@ error|Throw a runtime error.
 
 ### Example: Display a heading with username only when a user is logged in
 
-Webflow:
+###### Webflow
 ```html
 <div>
   <h1 af-sock="title"
@@ -113,7 +113,7 @@ Webflow:
 </div>
 ```
 
-React:
+###### React
 ```jsx
 <IndexView>
   {loggedIn &&
@@ -124,7 +124,7 @@ React:
 
 ### Example: Render a list of items
 
-Webflow:
+###### Webflow
 ```html
 <div>
   <h1 af-sock="item"
@@ -132,7 +132,7 @@ Webflow:
 </div>
 ```
 
-React:
+###### React
 ```jsx
 <IndexView>
   {titles.map((title, i) =>
@@ -146,40 +146,43 @@ Any attributes (other than `af-sock`) added to the proxy are merged with the att
 
 Merging means adding new or overriding existing attributes. There's one special case, `className`, which is merged by joining both values.
 
-Webflow:
-
+###### Webflow
 ```html
 <div af-sock="container" id="12345" class="w-container"></div>
 ```
 
-React:
+###### React
 ```jsx
 <div af-sock={sock.container} className="box" style={{display: "block"}}></div>
 ```
 
-Output:
+###### Result
 ```html
 <div class="w-container box" style="display: block"></div>
 ```
 
 ## Changing content
 
-If a proxy doesn't have content
+Content provided to a proxy replaces the content from Webflow. If no content is provided, the Webflow content is rendered unchanged.
+
+The replacement content is treated as any other JSX and can contain other React components.
+
+Only the content of leaf sockets (elements with no child sockets) can be overridden. Otherwise, the content is a list of child proxies.
 
 ## Overriding the type
 
 So far, the element types used in all proxies have been the same as the type created in Webflow. This doesn't have to be the case though.
 
-A prime example is replacing the plain `<a>` links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) package for linking between views without reloading the page.
+A prime use case is replacing the plain `<a>` links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) package for linking between views without reloading the page.
 
-Webflow:
+###### Webflow
 ```html
 <a af-sock="home" href="#">Home</a>
 ```
 
-React:
+###### React
 ```jsx
 <Link af-sock={sock.home} to="/" />
 ```
 
-When the view is rendered, the merged attributes (from Webflow and proxy) and the content, are then passed to the 
+When the view is rendered, the merged attributes and (possibly changed) content are all passed to the selected type. Using a custom component here gives an even bigger control over how a proxy is rendered.
