@@ -218,9 +218,11 @@ Only the content of leaf sockets (elements with no child sockets) can be overrid
 
 ## Overriding the type
 
-So far, the element types used in all proxies have been the same as the type created in Webflow. This doesn't have to be the case though.
+So far, the element types (`a`, `div`) used in all proxies have been the same as the types created by Webflow. The type can be changed though.
 
-A prime use case is replacing the plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) package for linking between views without reloading the page.
+Using a different primitive type is rarely useful but the power comes from using React components.
+
+A prime use case is replacing plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) for linking between views without reloading the page.
 
 ###### Webflow
 ```html
@@ -232,9 +234,11 @@ A prime use case is replacing the plain links with the `Link` component from [re
 <Link af-sock={sock.home} to="/" />
 ```
 
-When the view is rendered, the merged attributes and (possibly changed) content are all passed to the selected type which is then free to render whatever it wants. This works out of the box with many existing components.
+When the view is rendered, the merged attributes and content are passed to the selected component which is then free to render whatever it wants. This works out of the box with many existing components.
 
 Creating a custom component for this gives an even bigger control over how a proxy is rendered as the attributes/content from Webflow can be intercepted and further modified here.
+
+This example intercepts the `data-wait` attribute set by Webflow.
 
 ###### Webflow
 ```html
@@ -256,6 +260,6 @@ function SubmitButton(props) {
 
 Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type on it, still needs to be a list of child proxies.
 
-The entire proxy tree of the current view is resolved in a single step, before any child components are rendered by React. The content that the child components receive in their `props.children` are the already resolved child proxies.
+The entire proxy tree of the current view is resolved in a single step, before any child components are rendered by React. The content that child components receive in their `props.children` are the already resolved child proxies.
 
-To handle a part of the socket tree in a separate component, use [Child views](Child-views).
+To handle a part of the socket tree in a separate component, use [Child views](Child-views). Child views also use this approach but move part of the socket tree into a separate view.
