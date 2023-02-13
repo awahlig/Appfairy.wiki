@@ -164,6 +164,7 @@ Merging means adding new or overriding existing attributes. There's one special 
 ```html
 <div af-sock="container"
      id="12345"
+     title="Container"
      class="w-container"
 ></div>
 ```
@@ -171,15 +172,18 @@ Merging means adding new or overriding existing attributes. There's one special 
 ###### React
 ```jsx
 <div af-sock={sock.container}
+     title="Box"
      className="box"
-     style={{ display: "block" }}
+     tabindex="2"
 ></div>
 ```
 
 ###### Result
 ```html
-<div class="w-container box"
-     style="display: block"
+<div id="12345"
+     title="Box"
+     class="w-container box"
+     tabindex="2"
 ></div>
 ```
 
