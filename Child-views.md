@@ -64,4 +64,4 @@ AboutView.NavbarView
 ContactView.NavbarView
 ```
 
-When using TypeScript, the type of the view prop can be defined using `typeof IndexView.NavbarView`. Other views with the same sockets and child views will then be compatible with that type.
+When using TypeScript, the type of the view prop can be defined using `typeof IndexView.NavbarView`. Other views with the same sockets and child views will then be compatible with this view prop.
