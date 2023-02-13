@@ -80,7 +80,7 @@ By default, the following rules apply:
 - Socket elements with missing proxies are rendered unchanged.
 - Adding more than one proxy for a single socket results in an error.
 
-While a good fallback, this behavior is unwanted in some cases. Repeat modes are used to implement dynamic lists of elements or to make parts of the view conditional.
+While a good fallback, this behavior is unwanted in certain cases, like implementing a dynamic list of elements or making part of the view conditional. Repeat modes make those possible.
 
 To set a different repeat mode, add an `af-repeat=` attribute to the socket element in Webflow.
 
