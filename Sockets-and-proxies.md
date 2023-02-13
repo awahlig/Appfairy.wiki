@@ -99,8 +99,8 @@ More detailed explanations:
 Value|Explanation
 -|-
 render unchanged|Render the element as it was defined in Webflow.
-merge proxy|Customize the element from Webflow using the proxy.
-merge proxies|Customize the element from Webflow using the proxy multiple times and output them as siblings.
+merge proxy|Customize the element from Webflow using the provided proxy.
+merge proxies|Customize the element from Webflow using each provided proxy and output them as siblings.
 skip|Don't include the element or any of its children in the output at all.
 error|Throw a runtime error.
 
