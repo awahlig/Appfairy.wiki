@@ -202,7 +202,7 @@ Only the content of leaf sockets (elements with no child sockets) can be overrid
 
 So far, the element types used in all proxies have been the same as the type created in Webflow. This doesn't have to be the case though.
 
-A prime use case is replacing the plain `<a>` links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) package for linking between views without reloading the page.
+A prime use case is replacing the plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) package for linking between views without reloading the page.
 
 ###### Webflow
 ```html
@@ -214,4 +214,6 @@ A prime use case is replacing the plain `<a>` links with the `Link` component fr
 <Link af-sock={sock.home} to="/" />
 ```
 
-When the view is rendered, the merged attributes and (possibly changed) content are all passed to the selected type. Using a custom component here gives an even bigger control over how a proxy is rendered.
+When the view is rendered, the merged attributes and (possibly changed) content are all passed to the selected type. This works out of the box with many existing components.
+
+Using a custom component here gives an even bigger control over how a proxy is rendered as the attributes/content from Webflow can be intercepted and further modified here.
