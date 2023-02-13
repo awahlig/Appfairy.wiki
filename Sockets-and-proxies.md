@@ -67,7 +67,7 @@ The elements placed inside a view in React are called proxies. They are used to 
 </div>
 ```
 
-This nested structure must be preserved (`nav` and `nav.home` proxies need to be added in order to access the `nav.home.logo` proxy).
+This structure must be preserved - `nav` and `nav.home` proxies need to be added in order to access the `nav.home.logo` proxy.
 
 Since the proxies are looked up by the view using their socket names, their ordering (at a given nesting level) does not matter.
 
