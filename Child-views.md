@@ -55,7 +55,13 @@ function Index() {
 
 ## Reusable logic
 
-By passing a child view in a prop instead of hardcoding it, a single component can be used to render different (but compatible) views. This can be used for things like a navbar, which could have a compatible child view on every page (easy to set up using Webflow's components).
+Because `List` always uses `IndexView.ListView` internally, it can only be used with that one proxy in `Index`.
+
+With Webflow's components feature, which enables parts of the UI to be easily reused, we'd want to reuse the same logic for all instances of the Webflow component.
+
+This can be easily achieved by passing the child view in a prop instead of hardcoding it.
+
+A classic example is a navbar component, with an instance on every page. Adding `af-view="navbar"` to it would result in the following views:
 
 ```js
 IndexView.NavbarView
@@ -63,7 +69,7 @@ AboutView.NavbarView
 ContactView.NavbarView
 ```
 
-The pages would then simply need to pass their child view.
+The page components would then simply need to pass their child view to the `Navbar` component.
 
 ###### React
 ```jsx
@@ -76,4 +82,4 @@ function About() {
 }
 ```
 
-When using TypeScript, the type of the view prop can be defined using `typeof IndexView.NavbarView`. Other views with the same sockets and child views will then be compatible with this view prop.
+Hint: when using TypeScript, the type of the view prop could be defined as `typeof IndexView.NavbarView`. TypeScript would then automatically check during compilation, that the view passed in the prop is really compatible (has the same sockets and further child views).
