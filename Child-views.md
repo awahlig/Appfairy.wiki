@@ -39,20 +39,19 @@ function List(props) {
 }
 ```
 
-The socket automatically created in the parent is then used to attach this component there.
+The socket in the parent is then used to attach this component there. This is also a good place to pass additional props with data down to the child component.
 
 ###### React
 ```jsx
 function Index() {
+  const items = ["Foo", "Bar", "Baz"];
   return (
     <IndexView>
-      <List af-sock={sock.list} />
+      <List af-sock={sock.list} items={items}/>
     </IndexView>
   );
 }
 ```
-
-Props and children can be used as usual to pass data down to the child component.
 
 ## Reusable logic
 
