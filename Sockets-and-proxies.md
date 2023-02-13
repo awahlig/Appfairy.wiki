@@ -148,17 +148,25 @@ Merging means adding new or overriding existing attributes. There's one special 
 
 ###### Webflow
 ```html
-<div af-sock="container" id="12345" class="w-container"></div>
+<div af-sock="container"
+     id="12345"
+     class="w-container"
+></div>
 ```
 
 ###### React
 ```jsx
-<div af-sock={sock.container} className="box" style={{display: "block"}}></div>
+<div af-sock={sock.container}
+     className="box"
+     style={{display: "block"}}
+></div>
 ```
 
 ###### Result
 ```html
-<div class="w-container box" style="display: block"></div>
+<div class="w-container box"
+     style="display: block"
+></div>
 ```
 
 ## Changing content
