@@ -82,4 +82,4 @@ function About() {
 }
 ```
 
-Hint: when using TypeScript (recommended), the type of the view prop could be defined as `typeof IndexView.NavbarView`. TypeScript would then automatically check during compilation, that the view passed in the prop is really compatible (has the same sockets and child views).
+Hint: when using TypeScript, the type of the view prop could be defined as `typeof IndexView.NavbarView`. TypeScript would then automatically check during compilation, that the view passed in the prop is really compatible (has the same sockets and child views).
