@@ -39,7 +39,7 @@ function List(props) {
 }
 ```
 
-The socket in the parent is then used to attach this component to the parent.
+The socket automatically created in the parent is then used to attach this component there.
 
 ###### React
 ```jsx
