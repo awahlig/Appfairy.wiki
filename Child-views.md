@@ -53,3 +53,15 @@ function Index() {
 ```
 
 Props and children can be used as usual to pass data down to the child component.
+
+## Reusable logic
+
+By passing a child view in a prop, a single component can be used to render different (but compatible) views. This can be used for things like a navbar, which could have a compatible child view on every page.
+
+```js
+IndexView.NavbarView
+AboutView.NavbarView
+ContactView.NavbarView
+```
+
+When using TypeScript, the type of the view prop can be defined using `typeof IndexView.NavbarView`. Other views with the same sockets and child views will then be compatible with that type.
