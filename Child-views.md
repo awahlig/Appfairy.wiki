@@ -47,7 +47,7 @@ function Index() {
   const items = ["Foo", "Bar", "Baz"];
   return (
     <IndexView>
-      <List af-sock={sock.list} items={items}/>
+      <List af-sock={sock.list} items={items} />
     </IndexView>
   );
 }
@@ -61,6 +61,19 @@ By passing a child view in a prop instead of hardcoding it, a single component c
 IndexView.NavbarView
 AboutView.NavbarView
 ContactView.NavbarView
+```
+
+The pages would then simply need to pass their child view.
+
+###### React
+```jsx
+function About() {
+  return (
+    <AboutView>
+      <Navbar af-sock={sock.navbar} view={AboutView.NavbarView} />
+    </AboutView>
+  );
+}
 ```
 
 When using TypeScript, the type of the view prop can be defined using `typeof IndexView.NavbarView`. Other views with the same sockets and child views will then be compatible with this view prop.
