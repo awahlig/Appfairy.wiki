@@ -139,3 +139,23 @@ React:
     <h1 af-sock={sock.item} key={i}>{title}</h1>)}
 </IndexView>
 ```
+
+## Overriding the type
+
+So far, the element types used in all proxies have been the same as the type created in Webflow. This doesn't have to be the case though.
+
+A prime example is replacing the plain `<a>` links with the [Link}(https://reactrouter.com/en/main/components/link) component from `react-router-dom` package for linking between views without reloading the page.
+
+Webflow:
+```html
+<a af-sock="home" href="#">Home</a>
+```
+
+React:
+```jsx
+<Link af-sock={sock.home} to="/" />
+```
+
+## Adding attributes
+
+## Changing content
