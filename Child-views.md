@@ -55,7 +55,7 @@ function Index() {
 
 ## Reusable logic
 
-By passing a child view in a prop, a single component can be used to render different (but compatible) views. This can be used for things like a navbar, which could have a compatible child view on every page.
+By passing a child view in a prop instead of hardcoding it, a single component can be used to render different (but compatible) views. This can be used for things like a navbar, which could have a compatible child view on every page.
 
 ```js
 IndexView.NavbarView
