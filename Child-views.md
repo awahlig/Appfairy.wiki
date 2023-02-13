@@ -1,4 +1,4 @@
-In order to not have the logic for the entire page in a single controller, parts of the page can be extracted into separate views (called child views or sub-views).
+By default, every migrated page is a single, monolithic view. As the complexity and number of sockets grows, parts of a view can be split into child views.
 
 This is achieved by adding `af-view="name"` attribute to an element in Webflow.
 
@@ -18,7 +18,7 @@ This will create a view called `ListView` (using the same name conversion logic 
 
 The spot in the parent view will be marked by a [socket](Sockets-and-proxies) of the same name (`list`).
 
-Child views are created inside the parent view components and are accessed using `IndexView.ListView`.
+Since child views can be nested inside other child views, they are created inside the parent view components (e.g. `IndexView.ListView`).
 
 ## Using child views
 
