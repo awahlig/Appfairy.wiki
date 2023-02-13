@@ -262,4 +262,4 @@ Note however that this does not allow the component to handle part of the socket
 
 The entire proxy tree of the current view is resolved in a single step, before any child components are rendered by React. The content that child components receive in their `props.children` are the already resolved child proxies.
 
-To handle a part of the socket tree in a separate component, use [Child views](Child-views). Child views also use custom proxy types but also move part of the socket tree into a separate view.
+To handle a part of the socket tree in a separate component, use [Child views](Child-views). Child views also use custom proxy types but additionally move part of the socket tree into a separate view.
