@@ -16,7 +16,7 @@ This is achieved by adding `af-view="name"` attribute to an element in Webflow.
 
 This will create a view called `ListView` (using the same name conversion logic as with page slugs for main views) and move the referenced `div` into it.
 
-The spot in the parent view will be marked by a [socket](Sockets-and-proxies) of the same name (`list`).
+The spot in the parent view will be marked by a [socket](Sockets-and-proxies) using the `af-view` name (`list`).
 
 Since child views can be nested inside other child views, they are created inside the parent view components (e.g. `IndexView.ListView`).
 
