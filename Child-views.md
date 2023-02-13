@@ -52,4 +52,4 @@ function Index() {
 }
 ```
 
-Props and children are passed to the child component as-is.
+Props and children are passed to the child component as-is. No further processing is done.
