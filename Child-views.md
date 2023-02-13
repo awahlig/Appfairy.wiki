@@ -22,7 +22,7 @@ Child views are created inside the parent view components and are accessed using
 
 ## Using child views
 
-As with main views, a component is created to customize and render a child view.
+As with main views, create a component to render and customize a child view.
 
 ###### React
 ```jsx
