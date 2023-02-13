@@ -121,6 +121,12 @@ error|Throw a runtime error.
 </IndexView>
 ```
 
+###### Result when `loggedIn = false`
+```html
+<div>
+</div>
+```
+
 ### Example: Render a list of items
 
 ###### Webflow
@@ -137,6 +143,15 @@ error|Throw a runtime error.
   {titles.map((title, i) =>
     <h1 af-sock={sock.item} key={i}>{title}</h1>)}
 </IndexView>
+```
+
+###### Result when `titles = ["Foo", "Bar", "Baz"]`
+```html
+<div>
+  <h1>Foo</div>
+  <h1>Bar</div>
+  <h1>Baz</div>
+</div>
 ```
 
 ## Adding attributes
