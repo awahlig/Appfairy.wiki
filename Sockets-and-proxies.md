@@ -39,7 +39,7 @@ Note that the content of the `<h1>` has changed to `Bar`.
 
 Socket names set in Webflow should have a `socket-name` slug form. This is automatically transformed into camelCase (`socketName`) during migration. For convenience (auto-completion and linting), a `sock.` enum is generated along with the view.
 
-Socket names should be kept short. As the sockets can be nested, related elements should be grouped together in a parent socket. The type of the element (link, image) should generally not be part of the name.
+Socket names should be kept short. As the sockets can be nested in other sockets, related elements should be grouped together in a parent socket. The type of the element (link, image) should generally not be part of the name.
 
 ###### Webflow
 ```html
