@@ -156,7 +156,7 @@ error|Throw a runtime error.
 
 ## Adding attributes
 
-Any attributes (other than `af-sock`) added to the proxy are merged with the attributes defined by Webflow to form the final set that is rendered.
+Attributes (other than `af-sock`) added to the proxy are merged with the attributes defined by Webflow to form the final set that is rendered.
 
 Merging means adding new or overriding existing attributes. There's one special case, `className`, which is merged by joining both values.
 
