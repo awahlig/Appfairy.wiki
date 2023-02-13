@@ -171,19 +171,24 @@ Only the content of leaf sockets (elements with no child sockets) can be overrid
 
 ###### Webflow
 ```html
-<a af-sock="profile">Username</a>
+<div af-sock="container"></div>
 ```
 
 ###### React
 ```jsx
-<a af-sock={sock.profile}>{username}</a>
+<div af-sock={sock.container}>
+  <p>{name}</p>
+  <a href={url}>Link</a>
+</div>
 ```
 
 ###### Result
 ```html
-<a>john@example.com</a>
+<div>
+  <p>GitHub</p>
+  <a href="https://github.com">Link</a>
+</div>
 ```
-
 
 ## Overriding the type
 
