@@ -75,10 +75,10 @@ Elements with no sockets cannot be referred to using a proxy. Such elements are 
 
 ## Repeat modes
 
-By default, the following rules are enforced:
+By default, the following rules apply:
 
-- Adding a proxy for an element with a socket is optional - socket elements with missing proxies are rendered unchanged.
-- Adding more than one proxy for a single socket is an error.
+- Socket elements with missing proxies are rendered unchanged.
+- Adding more than one proxy for a single socket results in an error.
 
 While a good fallback, this behavior is unwanted in some cases. Repeat modes are used to implement dynamic lists of elements or to make parts of the view conditional.
 
