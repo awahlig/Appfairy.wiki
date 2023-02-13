@@ -1,4 +1,4 @@
-By default, every migrated page is a single, monolithic view. As the complexity and number of sockets grows, parts of a view can be split into child views.
+By default, every migrated page is a single, monolithic view. As the complexity and number of sockets grow, parts of a view can be split into child views.
 
 This is achieved by adding `af-view="name"` attribute to an element in Webflow.
 
