@@ -215,7 +215,7 @@ A prime use case is replacing the plain links with the `Link` component from [re
 <Link af-sock={sock.home} to="/" />
 ```
 
-When the view is rendered, the merged attributes and (possibly changed) content are all passed to the selected type. This works out of the box with many existing components.
+When the view is rendered, the merged attributes and (possibly changed) content are all passed to the selected type which is then free to render whatever it wants. This works out of the box with many existing components.
 
 Creating a custom component for this gives an even bigger control over how a proxy is rendered as the attributes/content from Webflow can be intercepted and further modified here.
 
@@ -237,6 +237,6 @@ function SubmitButton(props) {
 }
 ```
 
-Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type, needs to be a list of child proxies. When the custom component is rendered, its `props.children` will contain the already rendered child proxies.
+Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type on it, still needs to be a list of child proxies. The entire proxy tree of the current view need to be resolved before any child components are rendered by React. The `props.children` that the child component then receives are the already resolved child proxies.
 
 To handle a part of the socket tree in a separate component, use [Child views](Child-views).
