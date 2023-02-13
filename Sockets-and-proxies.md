@@ -159,7 +159,7 @@ This example intercepts the `data-wait` attribute set by Webflow.
 
 ###### Webflow
 ```html
-<input af-sock="submit" type="submit" data-wait="Loading..." />
+<input af-sock="submit" type="submit" data-wait="Please wait..." value="Submit" />
 ```
 
 ###### React
@@ -173,6 +173,11 @@ function SubmitButton(props) {
   return <input {...props}
     value={props.disabled ? props.value : props["data-wait"]} />;
 }
+```
+
+###### Result
+```html
+<input type="submit" data-wait="Loading..." disabled value="Please wait..." />
 ```
 
 Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type on it, still needs to be a list of child proxies.
