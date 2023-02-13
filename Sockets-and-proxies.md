@@ -158,7 +158,7 @@ Merging means adding new or overriding existing attributes. There's one special 
 ```jsx
 <div af-sock={sock.container}
      className="box"
-     style={{display: "block"}}
+     style={{ display: "block" }}
 ></div>
 ```
 
