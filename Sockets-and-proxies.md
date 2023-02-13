@@ -181,11 +181,25 @@ function SubmitButton(props) {
 <input type="submit" data-wait="Please wait..." disabled value="Please wait..." />
 ```
 
-Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type on it, still needs to be a list of child proxies.
+It's important to understand that changing the type of a proxy has no influence on the process of resolving the sockets of a view. Consider this example:
 
-The entire proxy tree of the current view is resolved in a single step, before any child components are rendered by React. The content that child components receive in their `props.children` are the already resolved child proxies.
+###### Webflow
+```html
+<div af-sock="nav">
+  <a af-sock="home">Home</a>
+</div>
+```
 
-To handle a part of the socket tree in a separate component, use [Child views](Child-views). Child views also use custom proxy types but additionally move part of the socket tree into a separate view.
+###### React
+```jsx
+<MyContainer af-sock={sock.nav}>
+  <a af-sock={sock.nav.home} href="/" />
+</MyContainer>
+```
+
+The fact that the `div` has been replaced by `MyContainer` doesn't change the fact, that the `nav.home` proxy needs to be specified inside the `nav` proxy. When `MyContainer` is eventually rendered by React, its `props.children` will consist of an already resolved element tree (including any elements from Webflow that didn't have sockets).
+
+If instead you'd like to move the `nav.home` proxy into `MyComponent`, you'd need to turn the `div` into a [child view](Child-views).
 
 ## Repeat modes
 
