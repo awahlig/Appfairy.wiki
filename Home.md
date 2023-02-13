@@ -1,1 +1,3 @@
-Welcome to the Appfairy wiki!
+## Getting started
+
+- [Installation](Installation)
