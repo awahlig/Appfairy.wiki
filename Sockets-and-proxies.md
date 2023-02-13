@@ -216,4 +216,8 @@ A prime use case is replacing the plain links with the `Link` component from [re
 
 When the view is rendered, the merged attributes and (possibly changed) content are all passed to the selected type. This works out of the box with many existing components.
 
-Using a custom component here gives an even bigger control over how a proxy is rendered as the attributes/content from Webflow can be intercepted and further modified here.
+Using a custom component gives an even bigger control over how a proxy is rendered as the attributes/content from Webflow can be intercepted and further modified here.
+
+Note however that this does not allow the component to handle part of the socket tree. The content of the proxy in that case, even with a custom component type, needs to be a list of child proxies. When the custom component is rendered, its `props.children` will contain the already rendered child proxies.
+
+To handle a part of the socket tree in a separate component, use [Child views](Child views).
