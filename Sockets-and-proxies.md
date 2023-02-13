@@ -79,7 +79,9 @@ By default, the following rules are enforced:
 - Adding a proxy for an element with a socket is optional - socket elements with missing proxies are rendered unchanged.
 - Adding more than one proxy for a single socket is an error.
 
-While a good fallback, this behavior is unwanted in some cases. To alter it, add an `af-repeat=` attribute to the socket element in Webflow.
+While a good fallback, this behavior is unwanted in some cases. Repeat modes are used to implement dynamic lists of elements or to make parts of the view conditional.
+
+To set a different repeat mode, add an `af-repeat=` attribute to the socket element in Webflow.
 
 The possible values are:
 
