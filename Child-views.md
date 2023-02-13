@@ -14,7 +14,7 @@ This is achieved by adding `af-view="name"` attribute to an element in Webflow.
 </div>
 ```
 
-This will create a view called ListView (using the same name conversion logic as with page slugs for main views) and move the referenced `div` into it.
+This will create a view called `ListView` (using the same name conversion logic as with page slugs for main views) and move the referenced `div` into it.
 
 The spot in the parent view will be marked by a [socket](Sockets-and-proxies) of the same name (`list`).
 
