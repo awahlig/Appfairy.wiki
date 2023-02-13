@@ -169,6 +169,22 @@ The replacement content is treated as any other JSX and can contain other React 
 
 Only the content of leaf sockets (elements with no child sockets) can be overridden. Otherwise, the content is a list of child proxies.
 
+###### Webflow
+```html
+<a af-sock="profile">Username</a>
+```
+
+###### React
+```jsx
+<a af-sock={sock.profile}>{username}</a>
+```
+
+###### Result
+```html
+<a>john@example.com</a>
+```
+
+
 ## Overriding the type
 
 So far, the element types used in all proxies have been the same as the type created in Webflow. This doesn't have to be the case though.
