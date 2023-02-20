@@ -33,6 +33,7 @@ Usually, the `sock` enum is imported along with the view. In some cases though, 
 
 This can be accomplished using `defineSock()`.
 
+###### Navbar.js
 ```js
 import { IndexView, defineSock, Render, Proxy } from "views";
 
@@ -51,6 +52,28 @@ export function Navbar() {
         <Link to="/" />
       </Proxy>
     </Render>
+  );
+}
+
+export function Index() {
+  return (
+    <IndexView>
+    </IndexView>
+  );
+}
+```
+
+###### Index.js
+```js
+import { IndexView, indexSock as sock, Render, Proxy } from "views";
+
+export function Index() {
+  return (
+    <IndexView>
+      <Render>
+        <Proxy sock={sock.navbar} element={<Navbar />} />
+      </Render>
+    </IndexView>
   );
 }
 ```
