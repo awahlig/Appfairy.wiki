@@ -59,7 +59,7 @@ export function Index() {
 }
 ```
 
-Every `Proxy` creates a new React context letting `<Render>` pick up wherever the `Proxy` left off.
+Every `Proxy` creates a new React context letting `Render` pick up wherever the `Proxy` left off.
 
 ## Proxy resolution
 
