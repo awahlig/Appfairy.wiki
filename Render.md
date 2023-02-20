@@ -74,6 +74,7 @@ This can be accomplished using `defineSock()`.
 import { IndexView, defineSock, Render, Proxy } from "views";
 
 const sock = defineSock("navbar", {
+  // null-s denote leafs
   home: null,
   aboutUs: null,
   user: {
@@ -91,8 +92,6 @@ export function Navbar() {
   );
 }
 ```
-
-Note: the `null`-s in the tree definition are there just to denote leafs.
 
 The first argument of `defineSock()` is a namespace for the sock and can be set to anything.
 
