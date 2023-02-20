@@ -23,7 +23,7 @@ The `IndexView` component itself does not output the HTML of the page. It just s
 
 The `Render` component has two tasks:
 - Process the proxies passed to it as children.
-- Get the HTML from the React context and render it using those proxies.
+- Render the HTML from the React context using those proxies.
 
 `Proxy` is the only type of an element that can appear inside `Render`. Using anything else will result in an error.
 
