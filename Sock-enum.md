@@ -1,4 +1,4 @@
-The sock enum is a tree-like object used as a directory of all [socket](Socket) elements on a page to be used with [proxies](Proxy).
+A sock enum is a tree-like object used as a directory of all [socket](Socket) elements on a page to be used with [proxies](Proxy).
 
 Usually, the `sock` enum is imported along with the view. In some cases though, you might want to define the enum yourself, for example to create a reusable component for a repeating socket pattern on different pages.
 
