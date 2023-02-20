@@ -27,7 +27,7 @@ The `<Render>` component has two tasks:
 
 `<Proxy>` is the only type of an element that can appear inside `<Render>`. Using anything else will result in an error.
 
-Never use more than one `<Render>` as siblings. They will both pull from the same React context and render the same content multiple times. Use multiple [proxies](Proxies) to reuse content.
+Never use more than one `<Render>` as siblings. They will both pull from the same React context and render the same content multiple times. Use multiple [proxies](Proxies) if you'd like to reuse content.
 
 ## Pick up after Proxy
 
