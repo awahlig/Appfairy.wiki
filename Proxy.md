@@ -1,4 +1,4 @@
-To access a [socket](Socket) element (an element with `af-sock` attribute) in React in order to modify it, the `Proxy` component is used.
+Proxies are components used to access a [socket](Socket) element (an element with `af-sock` attribute) from React.
 
 Proxies are used to change the content, add attributes and even override the type of the corresponding HTML elements.
 
