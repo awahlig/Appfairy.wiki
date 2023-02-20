@@ -11,17 +11,6 @@ Views are used in your own React components to render the UI and add logic to it
 The most basic component, simply rendering the corresponding view, could look like this:
 
 ```js
-import { IndexView } from "views/IndexView"
-
-export function Index() {
-  return (
-    <IndexView />
-  )
-}
-```
-
-###### New API
-```js
 import { IndexView, Render } from "views";
 
 export function Index() {
@@ -30,5 +19,16 @@ export function Index() {
       <Render />
     </IndexView>
   );
+}
+```
+
+###### Old API
+```js
+import { IndexView } from "views/IndexView"
+
+export function Index() {
+  return (
+    <IndexView />
+  )
 }
 ```
