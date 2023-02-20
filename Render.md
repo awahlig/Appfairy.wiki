@@ -1,4 +1,4 @@
-The `<Render>` component is used to render a part of the view's HTML while filling in the gaps using [proxies](Proxies).
+The `Render` component is used to render a part of the view's HTML while filling in the gaps using [proxies](Proxies).
 
 ## Example
 
@@ -19,19 +19,19 @@ export function Index() {
 
 ## Function
 
-The `<IndexView>` component itself does not output the HTML of the page. It just stores it in a React context for other components to use.
+The `IndexView` component itself does not output the HTML of the page. It just stores it in a React context for other components to use.
 
-The `<Render>` component has two tasks:
+The `Render` component has two tasks:
 - Process the [proxies](Proxies) passed to it as children.
 - Get the HTML from the React context and render it using those proxies.
 
-`<Proxy>` is the only type of an element that can appear inside `<Render>`. Using anything else will result in an error.
+`Proxy` is the only type of an element that can appear inside `Render`. Using anything else will result in an error.
 
-Never use more than one `<Render>` as siblings. They will both pull from the same React context and render the same content multiple times. Use multiple [proxies](Proxies) if you'd like to reuse content.
+Never use more than one `Render` as siblings. They will both pull from the same React context and render the same content multiple times. Use multiple [proxies](Proxies) if you'd like to reuse content.
 
 ## Pick up after Proxy
 
-A `<Proxy>` can override the content of an element with a React component. That component can in turn use `<Render>` again to render the original content of the proxy.
+A `Proxy` can override the content of an element with a React component. That component can in turn use `Render` again to render the original content of the proxy.
 
 ```js
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
@@ -61,7 +61,7 @@ export function Index() {
 }
 ```
 
-Every `<Proxy>` creates a new React context letting `<Render>` pick up wherever the `<Proxy>` left off.
+Every `Proxy` creates a new React context letting `<Render>` pick up wherever the `Proxy` left off.
 
 ## Namespace
 
@@ -92,11 +92,15 @@ export function Navbar() {
 }
 ```
 
-The sock enums resolve to strings with absolute paths, starting with the first argument of `defineSock()`. In the example above, `sock.user.name` equals therefore to `"navbar.user.name"`.
+The sock enums resolve to strings with absolute paths, starting with the first argument of `defineSock()`. In the example above, `sock.user.name` equals to `"navbar.user.name"`.
 
-The `null`s are there just to denote leafs.
+If the imported sock was used instead, `sock.navbar.user.name` would equal to `"indexSock.navbar.user.name"`. This would bind the `Navbar` component to the `IndexView` and it would be impossible to reuse it on another page.
 
-In order for `<Render>` to accept those paths, it needs to be told what the root namespace it is rendering using the `namespace="navbar"` prop.
+Creating a local `sock` fixes that issue.
+
+Note: the `null`-s in the tree definition are there just to denote leafs.
+
+In order for `Render` to accept those local paths, it needs to be told what the root namespace it is rendering, using the `namespace="navbar"` prop.
 
 A page using that component could look like this:
 
