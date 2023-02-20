@@ -2,6 +2,8 @@ To access a socket element (an element with `af-sock` attribute) in React in ord
 
 Proxies are used to change the content, add attributes and even override the type of the corresponding HTML elements.
 
+Proxies can only appear in a [Render](Render) component.
+
 ## Example
 
 ###### Webflow
