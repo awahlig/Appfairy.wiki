@@ -94,7 +94,7 @@ export function Navbar() {
 
 The sock enums resolve to strings with absolute paths, starting with the first argument of `defineSock()`. In the example above, `sock.user.name` equals to `"navbar.user.name"`.
 
-If the imported sock was used instead, `sock.navbar.user.name` would equal to `"indexSock.navbar.user.name"`. This would bind the `Navbar` component to the `IndexView` and it would be impossible to reuse it on another page.
+If instead, the sock was imported via `import { indexSock as sock } from "views";`, then `sock.navbar.user.name` would equal to `"indexSock.navbar.user.name"`. This would bind the `Navbar` component to the `IndexView` and it would be impossible to reuse it on another page.
 
 Creating a local `sock` fixes that issue.
 
