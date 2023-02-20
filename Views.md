@@ -19,3 +19,16 @@ export function Index() {
   )
 }
 ```
+
+###### New API
+```js
+import { IndexView, Render } from "views";
+
+export function Index() {
+  return (
+    <IndexView>
+      <Render />
+    </IndexView>
+  );
+}
+```
