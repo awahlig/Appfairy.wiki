@@ -20,4 +20,4 @@ export function Index() {
 
 The name of a view is created from the slug name of the page (`index` in this case).
 
-The [Render](Render) component is the actual component returning the page's HTML to React and is also used to customize it.
+The [Render](Render) component is rendering the page and returning its HTML to React. It's also used to customize the output.
