@@ -38,6 +38,7 @@ import { IndexView, indexSock as sock, Render, Proxy } from "views";
 
 function Navbar() {
   return (
+    // Render the original content of <div af-sock="navbar">.
     <Render>
       <Proxy sock={sock.navbar.home} merge>
         <Link to="/" />
@@ -49,6 +50,7 @@ function Navbar() {
 export function Index() {
   return (
     <IndexView>
+      {/* Overrides the content of <div af-sock="navbar"> with <Navbar/>. */}
       <Proxy sock={sock.navbar} element={<Navbar />} />
     </IndexView>
   );
