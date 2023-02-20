@@ -93,7 +93,7 @@ export function Navbar() {
 }
 ```
 
-The first argument of `defineSock()` is a namespace for the sock and can be set to anything.
+The first argument of `defineSock()` is a namespace and can be set to anything.
 
 In order for `Render` to accept this local sock, it needs to be told what namespace it is rendering, using the `namespace="navbar"` prop.
 
