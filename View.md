@@ -21,14 +21,3 @@ export function Index() {
   );
 }
 ```
-
-###### Old API
-```js
-import { IndexView } from "views/IndexView"
-
-export function Index() {
-  return (
-    <IndexView />
-  )
-}
-```
