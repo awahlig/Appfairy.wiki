@@ -1,2 +1,62 @@
 The `<Render>` component is used to render a part of the view's HTML while filling in the gaps using [proxies](Proxies).
 
+## Example
+
+###### React
+```js
+import { IndexView, indexSock as sock, Render, Proxy } from "views";
+
+export function Index() {
+  return (
+    <IndexView>
+      <Render>
+        <Proxy sock={sock.title}>My Page</Proxy>
+      </Render>
+    </IndexView>
+  );
+}
+```
+
+## Function
+
+The `<IndexView>` component itself does not output the HTML of the page. It just stores it in a React context for other components to use.
+
+The `<Render>` component has two tasks:
+- Process the [proxies](Proxies) passed to it as children.
+- Get the HTML from the React context and render it using those proxies.
+
+`<Proxy>` is the only type of an element that can appear inside `<Render>`. Using anything else will result in an error.
+
+## Namespace
+
+Usually, the `sock` enum is imported along with the view. In some cases though, you might want to define the enum yourself, for example to create a reusable component for a repeating socket pattern on different pages.
+
+This can be accomplished using `defineSock()`.
+
+```js
+import { IndexView, defineSock, Render, Proxy } from "views";
+
+const sock = defineSock("navbar", {
+  home: null,
+  aboutUs: null,
+  user: {
+    name: null,
+  },
+};
+
+export function Navbar() {
+  return (
+    <Render namespace="navbar">
+      <Proxy sock={sock.home} merge>
+        <Link to="/" />
+      </Proxy>
+    </Render>
+  );
+}
+```
+
+The sock enums resolve to strings with absolute paths, starting with the first argument of `defineSock()`.
+
+In the example above, `sock.user.name` equals therefore to `"navbar.user.name"`.
+
+In order for `<Render>` to accept those paths, it needs to be told what the root namespace it is rendering using the `namespace="navbar"` prop.
