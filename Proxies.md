@@ -128,7 +128,7 @@ The same applies to conditional rendering.
   }
   <Proxy sock={sock.username> replace />
 
-  Or:
+  or, a bit cleaner:
 
   {loggedIn
     ? <Proxy sock={sock.username> text={username} />
