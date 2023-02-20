@@ -60,6 +60,8 @@ The same can also be expressed as:
 
 Content can be replaced with any JSX, including React components.
 
+When no content is provided, the content of the socket element is removed.
+
 ```jsx
 <Proxy sock={sock.foo}><Foo /></Proxy>
 <Proxy sock={sock.foo} element={<Foo />} />
@@ -78,6 +80,8 @@ Before: <div af-sock="foo">...</div>
 After: Bar
 ```
 
+When nothing is provided to replace with, the element is removed.
+
 ## Merging elements
 
 To keep the socket element but alter it at the same time (for example to add attributes), use the `merge` flag.
@@ -93,11 +97,15 @@ Before: <div af-sock="foo" id="someid" class="baz">...</div>
 After: <div id="someid" class="baz bar" role="heading">...</div>
 ```
 
+Generally, anything that isn't specified inside the proxy falls back to values from Webflow.
+
+This includes the element itself (empty `<Proxy/>` is valid and outputs the socket element unchanged).
+
 New attributes are added and existing are overridden, with one special case, `className`, which is merged by joining both values.
 
-If the proxy element has no content, the content from Webflow is retained. Otherwise, the entire content is overridden.
+If the element inside proxy has no content, the original content is retained.
 
-The type of the element can also be changed, either to another primitive type or to a React component.
+The type of the element, `div` in this case, can also be changed - either to another primitive type or to a React component.
 
 A prime use case for this is replacing plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) for linking between views without reloading the page.
 
