@@ -56,6 +56,12 @@ The same can also be expressed as:
 
 ```jsx
 <Proxy sock={sock.foo} text="Bar" />
+```
+
+Content can be replaced with any JSX, including React components.
+
+```jsx
+<Proxy sock={sock.foo}><Foo /></Proxy>
 <Proxy sock={sock.foo} element={<Foo />} />
 ```
 
