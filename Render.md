@@ -57,4 +57,6 @@ export function Navbar() {
 
 The sock enums resolve to strings with absolute paths, starting with the first argument of `defineSock()`. In the example above, `sock.user.name` equals therefore to `"navbar.user.name"`.
 
+The `null`s are there just to denote leafs.
+
 In order for `<Render>` to accept those paths, it needs to be told what the root namespace it is rendering using the `namespace="navbar"` prop.
