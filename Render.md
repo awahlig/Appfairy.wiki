@@ -19,7 +19,7 @@ export function Index() {
 
 ## Function
 
-The `IndexView` component itself does not output the HTML of the page. It just stores it in a React context for other components to use.
+The `IndexView` component itself does not output the HTML of the page. It just stores it in a React context for `Render` to use.
 
 The `Render` component has two tasks:
 - Process the `Proxy` passed to it as children.
