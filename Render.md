@@ -73,7 +73,7 @@ This can be accomplished using `defineSock()`.
 ```js
 import { IndexView, defineSock, Render, Proxy } from "views";
 
-const sock = defineSock("navbar", { // namespace here
+const sock = defineSock("navbar", { // namespace here ...
   // null-s denote leafs
   home: null,
   aboutUs: null,
@@ -84,7 +84,8 @@ const sock = defineSock("navbar", { // namespace here
 
 export function Navbar() {
   return (
-    <Render namespace="navbar"> {/* and namespace here */}
+    // ... and namespace here
+    <Render namespace="navbar">
       <Proxy sock={sock.home} merge>
         <Link to="/" />
       </Proxy>
