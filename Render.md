@@ -92,15 +92,11 @@ export function Navbar() {
 }
 ```
 
-The sock enums resolve to strings with absolute paths, starting with the first argument of `defineSock()`. In the example above, `sock.user.name` equals to `"navbar.user.name"`.
-
-If instead, the sock was imported via `import { indexSock as sock } from "views";`, then `sock.navbar.user.name` would equal to `"indexSock.navbar.user.name"`. This would bind the `Navbar` component to the `IndexView` and it would be impossible to reuse it on another page.
-
-Creating a local `sock` fixes that issue.
-
 Note: the `null`-s in the tree definition are there just to denote leafs.
 
-In order for `Render` to accept those local paths, it needs to be told what the root namespace it is rendering, using the `namespace="navbar"` prop.
+The first argument of `defineSock()` is a namespace for the sock and can be set to anything.
+
+In order for `Render` to accept this local sock, it needs to be told what namespace it is rendering, using the `namespace="navbar"` prop.
 
 A page using that component could look like this:
 
