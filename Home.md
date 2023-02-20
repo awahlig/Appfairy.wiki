@@ -2,7 +2,8 @@
 
 - [Installation](Installation)
 - [Migration](Migration)
-- [Views](Views)
-- [Sockets and proxies](Sockets-and-proxies)
-- [Child views](Child-views)
+- [View](View)
+- [Socket](Socket)
+- [Proxy](Proxy)
+- [Sock enum](Sock-enum)
 - [Ignoring content](Ignoring-content)
