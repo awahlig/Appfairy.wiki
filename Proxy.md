@@ -99,7 +99,7 @@ After: <div id="someid" class="baz bar" role="heading">...</div>
 
 Generally, anything that isn't specified inside the proxy falls back to values from Webflow.
 
-This includes the element itself (empty `<Proxy/>` is valid and outputs the socket element unchanged).
+This includes the element itself (empty `<Proxy merge />` is valid and outputs the socket element unchanged).
 
 New attributes are added and existing are overridden, with one special case, `className`, which is merged by joining both values.
 
