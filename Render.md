@@ -22,7 +22,7 @@ export function Index() {
 The `IndexView` component itself does not output the HTML of the page. It just stores it in a React context for `Render` to use.
 
 The `Render` component has two tasks:
-- Process the proxies passed to it as children.
+- Process the [proxies](Proxy) passed to it as children.
 - Render the HTML from the React context using those proxies.
 
 `Proxy` is the only type of an element that can appear inside `Render`. Using anything else will result in an error.
