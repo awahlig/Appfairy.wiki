@@ -1,6 +1,6 @@
 To customize the HTML of a [view](View), add custom `af-sock=”name”` attributes in Webflow to any elements that you’d like to modify, then re-export and [migrate](Migration) the project again.
 
-Such elements can then be customized inside your components using [proxies](Proxies).
+Such elements are called socket elements and can be customized inside your components using [proxies](Proxies).
 
 ## Example
 
