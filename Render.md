@@ -27,6 +27,34 @@ The `<Render>` component has two tasks:
 
 `<Proxy>` is the only type of an element that can appear inside `<Render>`. Using anything else will result in an error.
 
+## Nesting
+
+The reason why `<Render>`'s functionality is not integrated with the view is because `<Render>` can be nested.
+
+```js
+import { IndexView, indexSock as sock, Render, Proxy } from "views";
+
+function Navbar() {
+  return (
+    <Render>
+      <Proxy sock={sock.navbar.home} merge>
+        <Link to="/" />
+      </Proxy>
+    </Render>
+  );
+}
+
+export function Index() {
+  return (
+    <IndexView>
+      <Proxy sock={sock.navbar} element={<Navbar />} />
+    </IndexView>
+  );
+}
+```
+
+Every `<Proxy>` creates a new React context letting `<Render>` pick up wherever the `<Proxy>` left off.
+
 ## Namespace
 
 Usually, the `sock` enum is imported along with the view. In some cases though, you might want to define the enum yourself, for example to create a reusable component for a repeating socket pattern on different pages.
@@ -47,18 +75,11 @@ const sock = defineSock("navbar", {
 
 export function Navbar() {
   return (
-    <Render namespace="navbar">
+    <Render namespace="navbar"> {/* a new prop */}
       <Proxy sock={sock.home} merge>
         <Link to="/" />
       </Proxy>
     </Render>
-  );
-}
-
-export function Index() {
-  return (
-    <IndexView>
-    </IndexView>
   );
 }
 ```
