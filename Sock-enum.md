@@ -20,7 +20,7 @@ const sock = defineSock("navbar", { // namespace here ...
 export function Navbar() {
   return (
     // ... and namespace here
-    <Render namespace="navbar">
+    <Render namespace={sock}>
       <Proxy sock={sock.home} merge>
         <Link to="/" />
       </Proxy>
