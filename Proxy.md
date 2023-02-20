@@ -60,7 +60,7 @@ The same can also be expressed as:
 
 Content can be replaced with any JSX, including React components.
 
-When no content is provided, the content of the socket element is removed.
+When no content is provided, the socket element will be emptied.
 
 ```jsx
 <Proxy sock={sock.foo}><Foo /></Proxy>
