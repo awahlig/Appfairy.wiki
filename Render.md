@@ -31,7 +31,7 @@ Never use more than one `<Render>` as siblings. They will both pull from the sam
 
 ## Pick up after Proxy
 
-The reason why `<Render>`'s functionality is not integrated with the view is because `<Render>` can be nested.
+A `<Proxy>` can override the content of an element with a React component. That component can in turn use `<Render>` again to render the original content of the proxy.
 
 ```js
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
