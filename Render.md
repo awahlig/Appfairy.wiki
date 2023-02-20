@@ -66,6 +66,7 @@ export function Index() {
 ###### Index.js
 ```js
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
+import { Navbar } from "./Navbar";
 
 export function Index() {
   return (
