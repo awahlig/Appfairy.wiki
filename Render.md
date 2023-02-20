@@ -1,4 +1,4 @@
-The `Render` component is used to render a part of the view's HTML while filling in the gaps using [proxies](Proxies).
+The `Render` component is used to render a part of the view's HTML while filling in the gaps using [proxies](Proxy).
 
 ## Example
 
@@ -22,12 +22,12 @@ export function Index() {
 The `IndexView` component itself does not output the HTML of the page. It just stores it in a React context for other components to use.
 
 The `Render` component has two tasks:
-- Process the [proxies](Proxies) passed to it as children.
+- Process the `Proxy` passed to it as children.
 - Get the HTML from the React context and render it using those proxies.
 
 `Proxy` is the only type of an element that can appear inside `Render`. Using anything else will result in an error.
 
-Never use more than one `Render` as siblings. They will both pull from the same React context and render the same content multiple times. Use multiple [proxies](Proxies) if you'd like to reuse content.
+Never use more than one `Render` as siblings. They will both pull from the same React context and render the same content multiple times. Use multiple [proxies](Proxy) if you'd like to reuse content.
 
 ## Pick up after Proxy
 
