@@ -123,13 +123,6 @@ The same applies to conditional rendering.
 
 ```jsx
 <Render>
-  {loggedIn &&
-    <Proxy sock={sock.username> text={username} />
-  }
-  <Proxy sock={sock.username> replace />
-
-  or, a bit cleaner:
-
   {loggedIn
     ? <Proxy sock={sock.username> text={username} />
     : <Proxy sock={sock.username> replace />
