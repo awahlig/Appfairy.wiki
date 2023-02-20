@@ -53,7 +53,9 @@ export function Index() {
     // Proxy overrides the content of <div af-sock="navbar"> with <Navbar/>
     // while storing the original content in a React context.
     <IndexView>
-      <Proxy sock={sock.navbar} element={<Navbar />} />
+      <Render>
+        <Proxy sock={sock.navbar} element={<Navbar />} />
+      </Render>
     </IndexView>
   );
 }
