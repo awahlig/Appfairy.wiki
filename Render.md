@@ -29,7 +29,7 @@ The `Render` component has two tasks:
 
 ## Pick up after Proxy
 
-A `Proxy` can override the content of an element with a React component. That component can in turn use `Render` again to render the original content of the proxy.
+One way to use a `Proxy` is to override the content of an element with a React component. That component can in turn use `Render` again to render the original content of the proxy.
 
 ```js
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
