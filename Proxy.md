@@ -35,6 +35,8 @@ export function Index() {
 </div>
 ```
 
+A socket element is identified using a [sock enum](Sock enum) which is automatically generated along with the view.
+
 ## Setting the content
 
 This is the simplest form of a proxy:
