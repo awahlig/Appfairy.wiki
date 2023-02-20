@@ -16,8 +16,6 @@ Such elements can then be customized inside your components using [proxies](Prox
 
 ## Socket naming
 
-Socket names set in Webflow should have a kebab-case form.
-
-They should be kept short. Related elements can be grouped together in a parent socket.
-
-The type of the element (link, image) should generally not be part of the name.
+- Socket names set in Webflow should have a kebab-case form.
+- They should be kept short. Related elements can be grouped together in a parent socket.
+- The type of the element (link, image) should generally not be part of the name.
