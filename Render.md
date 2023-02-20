@@ -38,7 +38,8 @@ import { IndexView, indexSock as sock, Render, Proxy } from "views";
 
 function Navbar() {
   return (
-    // Render retrieves the original content of <div af-sock="navbar">.
+    // Render retrieves the original content of <div af-sock="navbar">
+    // from the context and renders it.
     <Render>
       <Proxy sock={sock.navbar.home} merge>
         <Link to="/" />
