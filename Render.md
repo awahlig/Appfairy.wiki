@@ -49,8 +49,8 @@ function Navbar() {
 
 export function Index() {
   return (
+    // Proxy overrides the content of <div af-sock="navbar"> with <Navbar/>.
     <IndexView>
-      {/* Overrides the content of <div af-sock="navbar"> with <Navbar/>. */}
       <Proxy sock={sock.navbar} element={<Navbar />} />
     </IndexView>
   );
