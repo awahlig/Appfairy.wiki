@@ -48,8 +48,8 @@ This is the simplest form of a proxy:
 It leaves the socket element unchanged but replaces its content with `Bar`.
 
 ```html
-Before: <div af-sock="foo">...</div>
-After: <div>Bar</div>
+Before: <div af-sock="foo" id="baz">...</div>
+After: <div id="baz">Bar</div>
 ```
 
 The same can also be expressed as:
