@@ -1,6 +1,6 @@
-A sock enum is a tree-like object used as a directory of all [socket](Socket) elements on a page to be used with [proxies](Proxy).
+A sock is a tree-like object used as a directory of all [socket](Socket) elements on a page to be used with [proxies](Proxy).
 
-Usually, the `sock` enum is imported along with the view. In some cases though, you might want to define the enum yourself, for example to create a reusable component for a repeating socket pattern on different pages.
+Usually, the `sock` tree is imported along with the view. In some cases though, you might want to define the tree yourself, for example to create a reusable component for a repeating socket pattern on different pages.
 
 This can be accomplished using `defineSock()`.
 
@@ -32,7 +32,7 @@ export function Navbar() {
 
 The first argument of `defineSock()` is a namespace and can be set to anything.
 
-In order for [Render](Render) to accept this local sock, it needs to be told what namespace it is rendering, using the `namespace` prop. This can be a string or simply `sock` enum.
+In order for [Render](Render) to accept this local sock, it needs to be told what namespace it is rendering, using the `namespace` prop. This can be a string or simply `sock` tree.
 
 A page using that component could look like this:
 
