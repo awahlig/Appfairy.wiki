@@ -126,24 +126,40 @@ After: <Link to="/" href="#" className="link">Home</Link>
 
 Lists can be populated by repeating a proxy multiple times. This will clone the socket element as siblings.
 
+Because empty lists should remove the socket element entirely, a socket needs to be declared as having no default value.
+
+There is no special syntax for this, it's simply a proxy that replaces the socket element with nothing.
+
 ```jsx
 <Render>
+  // Remove the default sock.item socket element.
+  <Proxy sock={sock.item} replace />
+
   {items.map(item => (
     <Proxy sock={sock.item} key={item.id}>
       <ListItem item={item} />
     </Proxy>
   )}
-  <Proxy sock={sock.item} replace />
 </Render>
 ```
-
-The empty `replace` proxy at the end removes the default socket element from the output when the `items` list is empty (and therefore the map generates no proxies). It has no influence on other proxies when the list is not empty.
 
 The same applies to conditional rendering.
 
 ```jsx
 <Render>
-  {loggedIn && <Proxy sock={sock.username} text={username} />}
+  // Don't render sock.username by default at all.
   <Proxy sock={sock.username} replace />
+
+  {loggedIn && <Proxy sock={sock.username} text={username} />}
+</Render>
+```
+
+The removal of the element can itself be conditional as well. This example removes the default "user" only when the user is not logged in, otherwise it keeps it and sets "user.name" inside of it.
+
+```jsx
+<Render>
+  {loggedIn
+    ? <Proxy sock={sock.user.name} text={username} />
+    : <Proxy sock={sock.user} replace />}
 </Render>
 ```
