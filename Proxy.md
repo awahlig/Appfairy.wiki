@@ -124,7 +124,7 @@ After: <Link to="/" href="#" className="link">Home</Link>
 
 ## Lists and conditional rendering
 
-Lists can be populated by repeating a proxy multiple times.
+Lists can be populated by repeating a proxy multiple times. This will clone the socket element as siblings.
 
 ```jsx
 <Render>
