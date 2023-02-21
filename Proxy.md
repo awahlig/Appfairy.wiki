@@ -118,7 +118,7 @@ Before: <a af-sock="home" href="#" class="link">Home</a>
 After: <Link to="/" href="#" className="link">Home</Link>
 ```
 
-Using a custom component here would allow to capture the attributes and content from Webflow to customize it further.
+Using a custom component here would allow to capture the attributes and content from Webflow to decide how to render it.
 
 ## Lists and conditional rendering
 
