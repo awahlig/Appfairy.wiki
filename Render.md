@@ -36,10 +36,10 @@ import { IndexView, indexSock as sock, Render, Proxy } from "views";
 
 export function Index() {
   return (
-    // Proxy overrides the content of <div af-sock="navbar"> with <Navbar/>
-    // while storing the original content in a React context.
     <IndexView>
       <Render>
+        // Override the content of <div af-sock="navbar"> with <Navbar/>
+        // while storing the original content in a React context.
         <Proxy sock={sock.navbar} element={<Navbar />} />
       </Render>
     </IndexView>
@@ -48,8 +48,8 @@ export function Index() {
 
 function Navbar() {
   return (
-    // Render retrieves the original content of <div af-sock="navbar">
-    // from the context and renders it.
+    // Retrieve the original content of <div af-sock="navbar">
+    // from a React context and render it.
     <Render>
       <Proxy sock={sock.navbar.home} merge>
         <Link to="/" />
