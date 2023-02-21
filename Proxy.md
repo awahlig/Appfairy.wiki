@@ -39,13 +39,13 @@ A socket element is identified using a [sock enum](Sock-enum) which is automatic
 
 ## Setting the content
 
-This is the simplest form of a proxy:
+Setting the content of the socket element is the default behavior of a proxy.
 
 ```jsx
 <Proxy sock={sock.foo}>Bar</Proxy>
 ```
 
-It leaves the socket element unchanged but replaces its content with `Bar`.
+The socket element remains unchanged but its content is replaced with `Bar`.
 
 ```html
 Before: <div af-sock="foo" id="baz">...</div>
@@ -60,12 +60,12 @@ The same can also be expressed as:
 
 Content can be replaced with any JSX, including React components.
 
-When no content is provided, the socket element will be emptied.
-
 ```jsx
 <Proxy sock={sock.foo}><Foo /></Proxy>
 <Proxy sock={sock.foo} element={<Foo />} />
 ```
+
+When no content is provided, the socket element will be emptied.
 
 ## Replacing the element
 
