@@ -80,7 +80,7 @@ Before: <div af-sock="foo">...</div>
 After: Bar
 ```
 
-When nothing is provided to replace with, the element is removed.
+When no replacement is provided, the element is removed.
 
 ## Merging elements
 
