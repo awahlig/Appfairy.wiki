@@ -63,16 +63,42 @@ Every `Proxy` creates a new React context letting `Render` pick up wherever the 
 
 ## Proxy resolution
 
-When a proxy for a given socket element is not found in the innermost `Render`, its parent is checked as well. This continues until the outermost `Render`.
+When a socket element is rendered, it walks up the component tree looking for proxies. It stops once it finds one.
 
-This can be used to let a parent component control an element deep in the tree or to avoid having too many nested renders and proxies.
+All these examples are functionally the same.
 
 ```jsx
-export function Navbar() {
+export function Navbar1() {
   return (
     <Render>
-      <Proxy sock={sock.home} merge><Link to="/" /></Proxy>
-      <Proxy sock={sock.user.name} text="Homepage" />
+      <Proxy sock={sock.user}>
+        <Render>
+          <Proxy sock={sock.user.name} text={username} />
+          <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
+        </Render>
+      </Proxy>
+    </Render>
+  );
+}
+
+```jsx
+export function Navbar2() {
+  return (
+    <Render>
+      <Proxy sock={sock.user}>
+        <Render>
+          <Proxy sock={sock.user.name} text={username} />
+        </Render>
+      </Proxy>
+      <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
+    </Render>
+  );
+}
+
+export function Navbar3() {
+  return (
+    <Render>
+      <Proxy sock={sock.user.name} text={username} />
       <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
     </Render>
   );
