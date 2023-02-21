@@ -61,9 +61,11 @@ function Navbar() {
 
 Every `Proxy` creates a new React context letting `Render` pick up wherever the `Proxy` left off.
 
+Every `Render` knows its namespace and will only accept proxies that lie inside of this namespace.
+
 ## Proxy resolution
 
-When a socket element is rendered, it walks up the component tree looking for proxies.
+When a socket element is about to be rendered, the all nested `Render` components are checked for proxies, starting with the innermost.
 
 Some examples of what this enables:
 
