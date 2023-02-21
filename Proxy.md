@@ -1,6 +1,6 @@
 Proxies are components used to access [socket](Socket) elements (elements with `af-sock` attribute) from React.
 
-They are used to change the content, add attributes and even override the type of corresponding HTML elements.
+They are used to change the content, add attributes or even override the type of corresponding HTML elements.
 
 Proxies can only appear in a [Render](Render) component.
 
