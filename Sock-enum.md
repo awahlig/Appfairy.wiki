@@ -8,7 +8,7 @@ This can be accomplished using `defineSock()`.
 ```js
 import { IndexView, defineSock, Render, Proxy } from "views";
 
-// Define `sock` in the "navbar" namespace.
+// Define `sock` with the "navbar" namespace.
 const sock = defineSock("navbar", {
   // null-s denote leafs
   home: null,
