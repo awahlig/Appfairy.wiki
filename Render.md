@@ -68,14 +68,13 @@ When a proxy for a given socket element is not found in the innermost `Render`, 
 This can be used to let a parent component control an element deep in the tree or to avoid having too many nested renders and proxies.
 
 ```jsx
-export function Index() {
+export function Navbar() {
   return (
-    <IndexView>
-      <Render>
-        <Proxy sock={sock.navbar} element={<Navbar />} />
-        <Proxy sock={sock.navbar.home} text="Homepage" />
-      </Render>
-    </IndexView>
+    <Render>
+      <Proxy sock={sock.home} merge><Link to="/" /></Proxy>
+      <Proxy sock={sock.user.name} text="Homepage" />
+      <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
+    </Render>
   );
 }
 ```
