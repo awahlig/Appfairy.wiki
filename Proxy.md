@@ -105,7 +105,7 @@ Attributes are merged by adding new attributes and overriding existing ones (wit
 
 If the element inside proxy has no content, the original content is reused.
 
-The type of the element, `div` in this case, can also be replaced - either to another primitive type or to a React component.
+The type of the element, `div` in this case, can also be replaced - either with another primitive type or with a React component.
 
 If a component is used, it will be rendered after all the details are merged and will be able to further decide how to render it.
 
