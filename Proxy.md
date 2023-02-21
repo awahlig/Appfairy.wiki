@@ -112,7 +112,9 @@ If a component is used, it will be rendered after all the details have been merg
 A prime use case is replacing plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) for linking between views without reloading the page.
 
 ```jsx
-<Proxy sock={sock.foo} merge><Link to="/" /></Proxy>
+<Proxy sock={sock.foo} merge>
+  <Link to="/" />
+</Proxy>
 ```
 
 ```html
