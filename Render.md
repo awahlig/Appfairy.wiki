@@ -65,7 +65,7 @@ Every `Render` knows its namespace and will only accept proxies that lie inside 
 
 ## Proxy resolution
 
-When a socket element is about to be rendered, the all nested `Render` components are checked for proxies, starting with the innermost.
+When a socket element is about to be rendered, all nested `Render` components are checked for proxies, starting with the innermost one.
 
 Some examples of what this enables:
 
