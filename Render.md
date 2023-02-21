@@ -65,21 +65,7 @@ Every `Proxy` creates a new React context letting `Render` pick up wherever the 
 
 When a socket element is rendered, it walks up the component tree looking for proxies.
 
-All these examples are functionally the same.
-
-```jsx
-export function Navbar1() {
-  return (
-    <Render>
-      <Proxy sock={sock.user}>
-        <Render>
-          <Proxy sock={sock.user.name} text={username} />
-          <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
-        </Render>
-      </Proxy>
-    </Render>
-  );
-}
+Some examples of what this enables:
 
 ```jsx
 export function Navbar2() {
@@ -90,7 +76,7 @@ export function Navbar2() {
           <Proxy sock={sock.user.name} text={username} />
         </Render>
       </Proxy>
-      // "user.picture" proxy moved outside of "user"
+      // "user.picture" proxy is outside of "user" proxy
       <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
     </Render>
   );
