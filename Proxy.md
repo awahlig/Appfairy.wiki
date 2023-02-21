@@ -99,15 +99,17 @@ After: <div id="someid" class="baz bar" role="heading">...</div>
 
 Generally, anything that isn't specified inside the proxy falls back to values from Webflow.
 
-This includes the element itself (empty `<Proxy merge />` is valid and outputs the socket element unchanged).
+This means that an empty `<Proxy merge />` outputs the socket element unchanged.
 
-New attributes are added and existing are overridden, with one special case, `className`, which is merged by joining both values.
+Attributes are merged by adding new attributes overriding existing ones, with one special case, `className`, which is merged by joining both values.
 
-If the element inside proxy has no content, the original content is retained.
+If the element inside proxy has no content, the original content is reused.
 
-The type of the element, `div` in this case, can also be changed - either to another primitive type or to a React component.
+The type of the element, `div` in this case, can also be replaced - either to another primitive type or to a React component.
 
-A prime use case for this is replacing plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) for linking between views without reloading the page.
+If a component is used, it will be rendered after all the details are merged and will be able to further decide how to render it.
+
+A prime use case is replacing plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) for linking between views without reloading the page.
 
 ```jsx
 <Proxy sock={sock.foo} merge><Link to="/" /></Proxy>
@@ -117,8 +119,6 @@ A prime use case for this is replacing plain links with the `Link` component fro
 Before: <a af-sock="home" href="#" class="link">Home</a>
 After: <Link to="/" href="#" className="link">Home</Link>
 ```
-
-Using a custom component here would allow to capture the attributes and content from Webflow to decide how to render it.
 
 ## Lists and conditional rendering
 
