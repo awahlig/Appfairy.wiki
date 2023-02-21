@@ -1,4 +1,4 @@
-Sock is a tree-like object used as a directory of all [socket](Socket) elements on a page to be used with [proxies](Proxy).
+Sock is a tree-like object used as a directory of all [socket](Socket) elements on a page. It's used in combination with [proxies](Proxy).
 
 Usually, the `sock` tree is imported along with the view. In some cases though, you might want to define the tree yourself, for example to create a reusable component for a repeating socket pattern on different pages.
 
