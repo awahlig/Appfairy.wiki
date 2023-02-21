@@ -90,6 +90,7 @@ export function Navbar2() {
           <Proxy sock={sock.user.name} text={username} />
         </Render>
       </Proxy>
+      // "user.picture" moved outside of "user"
       <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
     </Render>
   );
@@ -98,6 +99,7 @@ export function Navbar2() {
 export function Navbar3() {
   return (
     <Render>
+      // no "user" proxy at all
       <Proxy sock={sock.user.name} text={username} />
       <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
     </Render>
