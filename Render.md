@@ -63,7 +63,7 @@ Every `Proxy` creates a new React context letting `Render` pick up wherever the 
 
 ## Proxy resolution
 
-When a socket element is rendered, it walks up the component tree looking for proxies. It stops once it finds one.
+When a socket element is rendered, it walks up the component tree looking for proxies.
 
 All these examples are functionally the same.
 
