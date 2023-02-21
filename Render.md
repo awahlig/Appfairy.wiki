@@ -67,8 +67,6 @@ When a proxy for a given socket element is not found in the innermost `Render`, 
 
 This can be used to let a parent component control an element deep in the tree or to avoid having too many nested renders and proxies.
 
-Note that once a proxy is found, no further parents are checked.
-
 ```jsx
 export function Index() {
   return (
@@ -81,3 +79,5 @@ export function Index() {
   );
 }
 ```
+
+Note that once a proxy is found, no further parents are checked.
