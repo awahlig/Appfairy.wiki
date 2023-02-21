@@ -107,7 +107,7 @@ If the element inside proxy has no content, the original content is reused.
 
 The type of the element, `div` in this case, can also be replaced - either with another primitive type or with a React component.
 
-If a component is used, it will be rendered after all the details are merged and will be able to further decide how to render it.
+If a component is used, it will be rendered after all the details have been merged and it will be able to further decide how to render them.
 
 A prime use case is replacing plain links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) for linking between views without reloading the page.
 
