@@ -137,7 +137,7 @@ Lists can be populated by repeating a proxy multiple times. This will clone the 
 </Render>
 ```
 
-The `replace` proxy with no content is there to make sure that the default socket element is removed when the list is empty. Without it, the socket element would be rendered unchanged, as is the case when no proxies are specified.
+The `replace` proxy at the end is there in case the `items` list is empty. In that case the list generates no proxies and the socket element would be rendered unchanged. The `replace` proxy removes it in that case.
 
 The same applies to conditional rendering.
 
