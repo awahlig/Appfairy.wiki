@@ -101,7 +101,7 @@ Generally, anything that isn't specified inside the proxy falls back to values f
 
 This means that an empty `<Proxy merge />` outputs the socket element unchanged.
 
-Attributes are merged by adding new attributes overriding existing ones, with one special case, `className`, which is merged by joining both values.
+Attributes are merged by adding new attributes and overriding existing ones (with one special case, `className`, which is merged by joining both values).
 
 If the element inside proxy has no content, the original content is reused.
 
