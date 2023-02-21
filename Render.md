@@ -63,7 +63,7 @@ Every `Proxy` creates a new React context letting `Render` pick up wherever the 
 
 ## Proxy resolution
 
-When a proxy for a given socket element is not found in the innermost `Render`, the parents are checked as well.
+When a proxy for a given socket element is not found in the innermost `Render`, its parent is checked as well. This continues until the outermost `Render`.
 
 This can be used to let a parent component control an element deep in the tree or to avoid having too many nested renders and proxies.
 
