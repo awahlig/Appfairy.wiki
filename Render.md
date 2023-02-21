@@ -34,18 +34,6 @@ One way to use a `Proxy` is to override the content of an element with a React c
 ```js
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
 
-function Navbar() {
-  return (
-    // Render retrieves the original content of <div af-sock="navbar">
-    // from the context and renders it.
-    <Render>
-      <Proxy sock={sock.navbar.home} merge>
-        <Link to="/" />
-      </Proxy>
-    </Render>
-  );
-}
-
 export function Index() {
   return (
     // Proxy overrides the content of <div af-sock="navbar"> with <Navbar/>
@@ -55,6 +43,18 @@ export function Index() {
         <Proxy sock={sock.navbar} element={<Navbar />} />
       </Render>
     </IndexView>
+  );
+}
+
+function Navbar() {
+  return (
+    // Render retrieves the original content of <div af-sock="navbar">
+    // from the context and renders it.
+    <Render>
+      <Proxy sock={sock.navbar.home} merge>
+        <Link to="/" />
+      </Proxy>
+    </Render>
   );
 }
 ```
