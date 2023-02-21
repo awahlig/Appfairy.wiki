@@ -90,7 +90,7 @@ export function Navbar2() {
           <Proxy sock={sock.user.name} text={username} />
         </Render>
       </Proxy>
-      // "user.picture" moved outside of "user"
+      // "user.picture" proxy moved outside of "user"
       <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
     </Render>
   );
