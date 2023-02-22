@@ -2,8 +2,7 @@ The `Render` component is used to render a part of the view's HTML while filling
 
 ## Example
 
-###### React
-```js
+```jsx
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
 
 export function Index() {
@@ -21,7 +20,7 @@ export function Index() {
 
 The `IndexView` [view](View) component itself does not output the HTML of the page. It just stores it in a React context for `Render` to use.
 
-The `Render` component has two tasks:
+The `Render` component has two functions:
 - Process the [proxies](Proxy) passed to it as children.
 - Render the HTML from the React context using those proxies.
 
@@ -29,9 +28,9 @@ The `Render` component has two tasks:
 
 ## Pick up after Proxy
 
-Whenever a `Proxy` is used to set the content of a socket element, `Render` can be used to render the replaced content, usually inside a component.
+The view component is not the only one that provides HTML for `Render`. Every proxy does so as well, providing the content that the Proxy has replaced.
 
-```js
+```jsx
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
 
 export function Index() {
@@ -63,36 +62,22 @@ function Navbar() {
 
 ## Proxy resolution
 
-When a socket element is about to be rendered, it searches for proxies starting with the innermost `Render` component and continuing toward the root of the view. Once a proxy is found, no further parents are searched.
+`Render` can contain proxies not only for the immediate socket elements, but also for elements deeper in the tree.
 
 ```jsx
 export function Navbar() {
   return (
     <Render>
       <Proxy sock={sock.home} merge><Link to="/" /></Proxy>
-      {/* There is no proxy for sock.user with a <Render> in it so the search
-        * for sock.user.picture proxy ends up finding it here.
-        */}
       <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
     </Render>
   );
 }
-
-function Index() {
-  return (
-    <IndexView>
-      <Render>
-        <Proxy sock={sock.navbar} element={<Navbar />} />
-        {/* Navbar doesn't have a proxy for sock.navbar.user.name so this one is used.
-          */}
-        <Proxy sock={sock.navbar.user.name} text={username} />
-      </Render>
-    </IndexView>
-  );
-}
 ```
 
-This is further enhanced by the ability to create additional nested `Render` blocks.
+## Intermediary `Render`
+
+With the ability to provide proxies for elements deeper in the tree, it's sometimes useful to create an intermediary `Render` block that specifies proxies but doesn't render the HTML yet.
 
 ```jsx
 export function NavbarWithLogout() {
@@ -100,8 +85,8 @@ export function NavbarWithLogout() {
     console.log("click");
   };
   return (
-    /* Processes the proxies as usual but then, instead of rendering the HTML from
-     * the React context, renders <Navbar /> from the element prop.
+    /* Processes the proxies as usual but then, instead of rendering the HTML,
+     * renders <Navbar /> component from the element prop.
      */
     <Render element={<Navbar />}>
       <Proxy sock={sock.logout} merge>
