@@ -65,34 +65,46 @@ Every `Render` knows its namespace and will only accept proxies that lie inside 
 
 ## Proxy resolution
 
-When a socket element is about to be rendered, all nested `Render` components are checked for proxies, starting with the innermost one.
-
-Some examples of what this enables:
+When a socket element is about to be rendered, proxies are searched for starting with the innermost `Render` component and continuing toward the root of the view. Once a proxy is found, no further parents are checked.
 
 ```jsx
-export function Navbar2() {
+export function Navbar() {
   return (
     <Render>
-      <Proxy sock={sock.user}>
-        <Render>
-          <Proxy sock={sock.user.name} text={username} />
-        </Render>
-      </Proxy>
-      // "user.picture" proxy is outside of "user" proxy
+      <Proxy sock={sock.home} merge><Link to="/" /></Proxy>
+      {/* There is no proxy for sock.user with a <Render> in it so the search for sock.user.picture proxy ends up finding it here. */}
       <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
     </Render>
   );
 }
 
-export function Navbar3() {
+function Index() {
   return (
-    <Render>
-      // no "user" proxy at all
-      <Proxy sock={sock.user.name} text={username} />
-      <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
-    </Render>
+    <IndexView>
+      <Render>
+        <Proxy sock={sock.navbar} element={<Navbar />} />
+        {/* Navbar doesn't have a proxy for sock.navbar.user.name so this one is used. */}
+        <Proxy sock={sock.navbar.user.name} text={username} />
+      </Render>
+    </IndexView>
   );
 }
 ```
 
-Note that once a proxy is found, no further parents are checked.
+This is further enhanced by the ability to create additional nested `Render` blocks.
+
+```jsx
+export function NavbarWithLogout() {
+  const click = () => {
+    console.log("click");
+  };
+  return (
+    // Processes the proxies as usual but then, instead of rendering the HTMl from the React context, renders <Navbar /> from the element prop.
+    <Render element={<Navbar />}>
+      <Proxy sock={sock.logout} merge>
+        <a onClick={click} />
+      </Proxy>
+    </Render>
+  );
+}
+```
