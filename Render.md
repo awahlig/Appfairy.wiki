@@ -96,3 +96,5 @@ export function NavbarWithLogout() {
   );
 }
 ```
+
+This way, a chain of `Render` blocks can be built, with all of them providing proxies and only the last one actually rendering the content.
