@@ -29,7 +29,7 @@ The `Render` component has two tasks:
 
 ## Pick up after Proxy
 
-Whenever a `Proxy` is used to set the content of a socket element, `Render` can be used to render the replaced content using further proxies provided as children.
+Whenever a `Proxy` is used to set the content of a socket element, `Render` can be used to render the replaced content, usually inside a component.
 
 ```js
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
