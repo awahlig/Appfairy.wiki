@@ -5,5 +5,5 @@
 - [View](View)
 - [Socket](Socket)
 - [Proxy](Proxy)
-- [Sock enum](Sock-enum)
+- [Sock tree](Sock-tree)
 - [Ignoring content](Ignoring-content)
