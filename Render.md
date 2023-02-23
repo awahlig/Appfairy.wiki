@@ -62,14 +62,14 @@ function Navbar() {
 
 ## Proxy resolution
 
-`Render` can contain proxies not only for the immediate socket elements, but also for elements deeper in the tree.
+`Render` can contain proxies for any socket element in the HTML that it renders, at any depth.
 
 ```jsx
 export function Navbar() {
   return (
     <Render>
       <Proxy sock={sock.home} merge><Link to="/" /></Proxy>
-      <Proxy sock={sock.user.picture} merge><img src={pictureUrl} /></Proxy>
+      <Proxy sock={sock.user.profile.picture} merge><img src={pictureUrl} /></Proxy>
     </Render>
   );
 }
