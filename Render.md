@@ -83,8 +83,8 @@ With the ability to provide proxies for elements deeper in the tree, it's someti
 export function NavbarWithX() {
   const [x, setX] = useState(0);
   return (
-    /* Processes the proxies as usual but then, instead of rendering the HTML,
-     * renders <Navbar /> component from the element prop.
+    /* This <Render> processes the proxies as usual but then, instead of rendering
+     * the HTML, it renders the <Navbar /> component passed via the element prop.
      */
     <Render element={<Navbar />}>
       <Proxy sock={sock.navbar.x} merge>
