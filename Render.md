@@ -80,15 +80,15 @@ export function Navbar() {
 With the ability to provide proxies for elements deeper in the tree, it's sometimes useful to create an intermediary `Render` block that specifies proxies but doesn't render the HTML yet. The `element` prop is used for that.
 
 ```jsx
-export function NavbarWithLogout() {
+export function NavbarWithX() {
   const [x, setX] = useState(0);
   return (
     /* Processes the proxies as usual but then, instead of rendering the HTML,
      * renders <Navbar /> component from the element prop.
      */
     <Render element={<Navbar />}>
-      <Proxy sock={sock.logout} merge>
-        <a onClick={() => setX(x + 1)}>Link-{x}</a>
+      <Proxy sock={sock.navbar.x} merge>
+        <button onClick={() => setX(x + 1)}>{x}</button>
       </Proxy>
     </Render>
   );
