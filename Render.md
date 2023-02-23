@@ -69,7 +69,9 @@ export function Navbar() {
   return (
     <Render>
       <Proxy sock={sock.home} merge><Link to="/" /></Proxy>
-      <Proxy sock={sock.user.profile.picture} merge><img src={pictureUrl} /></Proxy>
+      <Proxy sock={sock.user.profile.picture} merge>
+        <img src={pictureUrl} />
+      </Proxy>
     </Render>
   );
 }
