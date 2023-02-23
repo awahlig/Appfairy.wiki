@@ -81,16 +81,14 @@ With the ability to provide proxies for elements deeper in the tree, it's someti
 
 ```jsx
 export function NavbarWithLogout() {
-  const click = () => {
-    console.log("click");
-  };
+  const [x, setX] = useState(0);
   return (
     /* Processes the proxies as usual but then, instead of rendering the HTML,
      * renders <Navbar /> component from the element prop.
      */
     <Render element={<Navbar />}>
       <Proxy sock={sock.logout} merge>
-        <a onClick={click} />
+        <a onClick={() => setX(x + 1)}>Link-{x}</a>
       </Proxy>
     </Render>
   );
