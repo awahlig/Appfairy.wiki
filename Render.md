@@ -77,7 +77,7 @@ export function Navbar() {
 
 ## Intermediary `Render`
 
-With the ability to provide proxies for elements deeper in the tree, it's sometimes useful to create an intermediary `Render` block that specifies proxies but doesn't render the HTML yet. The `element` props is used for that.
+With the ability to provide proxies for elements deeper in the tree, it's sometimes useful to create an intermediary `Render` block that specifies proxies but doesn't render the HTML yet. The `element` prop is used for that.
 
 ```jsx
 export function NavbarWithLogout() {
