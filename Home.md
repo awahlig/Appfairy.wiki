@@ -5,6 +5,6 @@
 - [View](View)
 - [Socket](Socket)
 - [Render](Render)
-- [Proxy](Proxy)
+- [Plugs](Plugs)
 - [Sock tree](Sock-tree)
 - [Ignoring content](Ignoring-content)
