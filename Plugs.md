@@ -71,7 +71,7 @@ When no content is provided, the socket element is emptied.
 
 ### `<Swap>`
 
-The `Swap` plug replaces the entire socket element (including its content).
+The `Swap` plug replaces not only the content but the entire socket element.
 
 ```jsx
 <Swap sock={sock.foo}>Bar</Plug>
