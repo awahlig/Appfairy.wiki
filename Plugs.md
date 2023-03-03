@@ -111,7 +111,7 @@ The type of the proxy element, `div` in this case, can also be changed - either 
 
 If a component is used, it will be rendered with the merged properties and it will be able to further decide how to render the element.
 
-A common use case for this is turning plain `a`-links into [react-router-dom](https://reactrouter.com/en/main/components/link)'s `Link` components.
+A common use case for this is turning plain `a`-links into [react-router-dom](https://reactrouter.com/en/main/components/link)'s links using the `Link` component.
 
 ```jsx
 <Proxy sock={sock.foo}>
