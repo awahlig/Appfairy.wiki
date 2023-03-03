@@ -68,7 +68,9 @@ function Navbar() {
 export function Navbar() {
   return (
     <Render>
-      <Proxy sock={sock.home}><Link to="/" /></Proxy>
+      <Proxy sock={sock.home}>
+        <Link to="/" />
+      </Proxy>
       <Proxy sock={sock.user.profile.picture}>
         <img src={pictureUrl} />
       </Proxy>
