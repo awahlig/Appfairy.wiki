@@ -50,8 +50,8 @@ The basic plug simply sets/replaces the content of the socket element.
 The socket element itself remains unchanged, only its content is replaced with `Bar`.
 
 ```html
-Before: <div af-sock="foo" id="baz">...</div>
-After: <div id="baz">Bar</div>
+Webflow: <div af-sock="foo" id="baz">...</div>
+Output: <div id="baz">Bar</div>
 ```
 
 The same can also be expressed as:
@@ -78,8 +78,8 @@ The `Swap` plug replaces not only the content but the entire socket element.
 ```
 
 ```html
-Before: <div af-sock="foo">...</div>
-After: Bar
+Webflow: <div af-sock="foo">...</div>
+Output: Bar
 ```
 
 When no replacement is provided, the socket element is removed entirely.
@@ -95,8 +95,8 @@ To keep the socket element but alter it in some way at the same time, use the `P
 ```
 
 ```html
-Before: <div af-sock="foo" id="someid" class="baz">...</div>
-After: <div id="someid" class="baz bar" role="heading">...</div>
+Webflow: <div af-sock="foo" id="someid" class="baz">...</div>
+Output: <div id="someid" class="baz bar" role="heading">...</div>
 ```
 
 A `Proxy` plug contains a single element, called the proxy element.
@@ -120,8 +120,8 @@ A common use case for this is turning plain `a`-links into [react-router-dom's l
 ```
 
 ```html
-Before: <a af-sock="home" href="#" class="link">Home</a>
-After: <Link to="/" href="#" className="link">Home</Link>
+Webflow: <a af-sock="home" href="#" class="link">Home</a>
+Output: <Link to="/" href="#" className="link">Home</Link>
 ```
 
 ## Lists and conditional rendering
