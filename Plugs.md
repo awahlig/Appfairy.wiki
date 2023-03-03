@@ -37,11 +37,11 @@ export function Index() {
 
 A socket element is identified using a [sock tree](Sock-tree) which is automatically generated along with the view.
 
-There are three kinds of plugs:
+## Types of plugs
 
-## Plug
+### `<Plug>`
 
-The basic `Plug` simply sets the content of the socket element.
+The basic plug simply sets/replaces the content of the socket element.
 
 ```jsx
 <Plug sock={sock.foo}>Bar</Plug>
@@ -69,9 +69,9 @@ Content can be replaced with any JSX, including React components.
 
 When no content is provided, the socket element is emptied.
 
-## Swap
+### `<Swap>`
 
-The `Swap` plug replaces the entire socket element including its content.
+The `Swap` plug replaces the entire socket element (including its content).
 
 ```jsx
 <Swap sock={sock.foo}>Bar</Plug>
@@ -84,7 +84,7 @@ After: Bar
 
 When no replacement is provided, the socket element is removed entirely.
 
-## Proxy
+### `<Proxy>`
 
 To keep the socket element but alter it in some way at the same time, use the `Proxy` plug.
 
