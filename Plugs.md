@@ -101,7 +101,7 @@ After: <div id="someid" class="baz bar" role="heading">...</div>
 
 A `Proxy` plug contains a single element, called the proxy element.
 
-The proxy element can override attributes and content of the socket element. Attributes are merged by adding the new ones and overriding the existing ones to the socket element. One special case is `className`, which is merged by concatenating both values.
+The proxy element can add/override attributes and content of the socket element. The `className` attribute is a special case and is merged  by concatenating both values.
 
 If the proxy element has no content, the content from the socket element is reused.
 
