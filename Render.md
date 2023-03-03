@@ -3,7 +3,7 @@ The `Render` component is used to render a part of the view's HTML while filling
 ## Example
 
 ```jsx
-import { IndexView, indexSock as sock, Render, Proxy } from "views";
+import { IndexView, indexSock as sock, Render, Plug } from "views";
 
 export function Index() {
   return (
@@ -31,7 +31,7 @@ Only plugs can appear inside `Render`. Using any other component will result in 
 The view component is not the only one that provides HTML for `Render`. Every plug does so as well, providing the content that the plug has replaced.
 
 ```jsx
-import { IndexView, indexSock as sock, Render, Proxy } from "views";
+import { IndexView, indexSock as sock, Render, Plug, Proxy } from "views";
 
 export function Index() {
   return (
@@ -40,7 +40,7 @@ export function Index() {
         /* Override the content of sock.navbar with <Navbar/>
          * while storing the original content in a React context.
          */
-        <Proxy sock={sock.navbar} element={<Navbar />} />
+        <Plug sock={sock.navbar} element={<Navbar />} />
       </Render>
     </IndexView>
   );
@@ -52,7 +52,7 @@ function Navbar() {
      * from a React context and render it.
      */
     <Render>
-      <Proxy sock={sock.navbar.home} merge>
+      <Proxy sock={sock.navbar.home}>
         <Link to="/" />
       </Proxy>
     </Render>
@@ -60,16 +60,16 @@ function Navbar() {
 }
 ```
 
-## Proxy resolution
+## Plug resolution
 
-`Render` can contain proxies for any socket element in the HTML that it renders, at any depth.
+`Render` can contain plugs for any socket element in the HTML that it renders, at any depth.
 
 ```jsx
 export function Navbar() {
   return (
     <Render>
-      <Proxy sock={sock.home} merge><Link to="/" /></Proxy>
-      <Proxy sock={sock.user.profile.picture} merge>
+      <Proxy sock={sock.home}><Link to="/" /></Proxy>
+      <Proxy sock={sock.user.profile.picture}>
         <img src={pictureUrl} />
       </Proxy>
     </Render>
@@ -79,7 +79,7 @@ export function Navbar() {
 
 ## Intermediary `Render`
 
-With the ability to provide proxies for elements deeper in the tree, it's sometimes useful to create an intermediary `Render` block that specifies proxies but doesn't render the HTML yet. The `element` prop allows that.
+With the ability to provide plugs for elements deeper in the tree, it's sometimes useful to create an intermediary `Render` block that specifies plugs but doesn't render the HTML yet. The `element` prop allows that.
 
 ```jsx
 export function NavbarWithX() {
@@ -89,7 +89,7 @@ export function NavbarWithX() {
      * the HTML, it renders the <Navbar /> component passed via the element prop.
      */
     <Render element={<Navbar />}>
-      <Proxy sock={sock.navbar.x} merge>
+      <Proxy sock={sock.navbar.x}>
         <button onClick={() => setX(x + 1)}>{x}</button>
       </Proxy>
     </Render>
@@ -97,4 +97,4 @@ export function NavbarWithX() {
 }
 ```
 
-This way, a chain of `Render` blocks can be built, with all of them providing proxies and only the last one actually rendering the content.
+This way, a chain of `Render` blocks can be built, with all of them providing plugs and only the last one actually rendering the content.
