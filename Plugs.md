@@ -101,19 +101,17 @@ After: <div id="someid" class="baz bar" role="heading">...</div>
 
 A `Proxy` plug contains a single element, called the proxy element.
 
-Any property that isn't specified on the proxy element falls back to values from Webflow.
-
-An empty `<Proxy />` is allowed but outputs the socket element unchanged and as such has no use case.
-
-Attributes provided on the proxy element are merged by adding the new ones and overriding the existing ones to the socket element. One special case is `className`, which is merged by concatenating both values.
+The proxy element can override attributes and content of the socket element. Attributes are merged by adding the new ones and overriding the existing ones to the socket element. One special case is `className`, which is merged by concatenating both values.
 
 If the proxy element has no content, the content from the socket element is reused.
 
+An empty `<Proxy />` plug is allowed, it reuses the entire socket element unchanged.
+
 The type of the proxy element, `div` in this case, can also be changed - either to another primitive type or to a React component.
 
-If a component is used, it will be rendered after all the properties have been merged and it will be able to further decide how to render the element.
+If a component is used, it will be rendered with the merged properties and it will be able to further decide how to render the element.
 
-A prime use case for this is replacing plain `a`-links with the `Link` component from [react-router-dom](https://reactrouter.com/en/main/components/link) for linking between views without reloading the page.
+A common use case for this is turning plain `a`-links into [react-router-dom](https://reactrouter.com/en/main/components/link)'s `Link` components.
 
 ```jsx
 <Proxy sock={sock.foo}>
