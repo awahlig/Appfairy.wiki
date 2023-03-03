@@ -1,4 +1,4 @@
-Sock is a tree-like object used as a directory of all [socket](Socket) elements on a page. It's used in combination with [proxies](Proxy).
+Sock is a tree-like object used as a directory of all [socket](Socket) elements on a page. It's used in combination with [plugs](Plugs).
 
 Usually, the `sock` tree is imported along with the view. In some cases though, you might want to define the tree yourself, for example to create a reusable component for a repeating socket pattern on different pages.
 
@@ -22,7 +22,7 @@ export function Navbar() {
   return (
     // Provide Render with the namespace.
     <Render namespace={sock}>
-      <Proxy sock={sock.home} merge>
+      <Proxy sock={sock.home}>
         <Link to="/" />
       </Proxy>
     </Render>
@@ -38,14 +38,14 @@ A page using that component could look like this:
 
 ###### Index.js
 ```js
-import { IndexView, indexSock as sock, Render, Proxy } from "views";
+import { IndexView, indexSock as sock, Render, Plug } from "views";
 import { Navbar } from "./Navbar";
 
 export function Index() {
   return (
     <IndexView>
       <Render>
-        <Proxy sock={sock.navbar} element={<Navbar />} />
+        <Plug sock={sock.navbar} element={<Navbar />} />
       </Render>
     </IndexView>
   );
