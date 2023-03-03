@@ -1,4 +1,4 @@
-The `Render` component is used to render a part of the view's HTML while filling in the gaps using [proxies](Proxy).
+The `Render` component is used to render a part of the view's HTML while filling in the gaps using [plugs](Plugs).
 
 ## Example
 
@@ -9,7 +9,7 @@ export function Index() {
   return (
     <IndexView>
       <Render>
-        <Proxy sock={sock.title}>My Page</Proxy>
+        <Plug sock={sock.title}>My Page</Plug>
       </Render>
     </IndexView>
   );
@@ -21,14 +21,14 @@ export function Index() {
 The `IndexView` [view](View) component itself does not output the HTML of the page. It just stores it in a React context for `Render` to use.
 
 The `Render` component has two functions:
-- Process the [proxies](Proxy) passed to it as children.
-- Render the HTML from the React context using those proxies.
+- Process the [plugs](Plugs) passed to it as children.
+- Render the HTML from the React context using those plugs.
 
-`Proxy` is the only type of an element that can appear inside `Render`. Using anything else will result in an error.
+Only plugs can appear inside `Render`. Using any other component will result in an error.
 
-## Pick up after Proxy
+## Pick up after a plug
 
-The view component is not the only one that provides HTML for `Render`. Every proxy does so as well, providing the content that the Proxy has replaced.
+The view component is not the only one that provides HTML for `Render`. Every plug does so as well, providing the content that the plug has replaced.
 
 ```jsx
 import { IndexView, indexSock as sock, Render, Proxy } from "views";
