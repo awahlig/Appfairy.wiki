@@ -156,7 +156,7 @@ The same applies to conditional rendering.
 </Render>
 ```
 
-The removal of the default element can itself be conditional as well. This example removes the "user" socket only when the user is not logged in, otherwise it is kept and instead, the content of "user.name" inside of it is set.
+The removal of the default element can itself be conditional as well. This example removes the `user` socket only when the user is not logged in, otherwise it is kept and instead, the content of `user.name` inside of it is set.
 
 ```jsx
 <Render>
