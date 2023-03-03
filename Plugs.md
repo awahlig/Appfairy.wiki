@@ -128,9 +128,9 @@ Output: <Link to="/" href="#" className="link">Home</Link>
 
 Lists can be populated by repeating a plug multiple times. This will clone the socket element as siblings.
 
-Because empty lists should remove the socket element entirely, a socket needs to be declared as having no default value.
+Because empty lists should have no instances of the socket element, a socket needs to be declared as having no default value.
 
-There is no special syntax for this, it's simply an empty `Swap` plug (replaces the socket element with nothing).
+There is no special syntax for this, it's done using an empty `Swap` plug.
 
 ```jsx
 <Render>
