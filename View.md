@@ -20,5 +20,6 @@ export function Index() {
 
 The `IndexView` component here is creating a context for rendering the page. Then, [Render](Render) uses that context to actually output the HTML. This split is designed to allow more control over how the page is rendered.
 
-The name of a view is created from the slug name of the page (`index` in this case).
+The name of a view is created from the slug name of the page (`index` in this case), which is set in Webflow.
 
+Continue reading the [Socket](Socket) section to find out how to customize a page from Rect.
