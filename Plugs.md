@@ -154,6 +154,7 @@ The same applies to conditional rendering.
   // Don't render sock.username by default at all.
   <Swap sock={sock.username} />
 
+  // Render it when user is logged in.
   {loggedIn && <Plug sock={sock.username} text={username} />}
 </Render>
 ```
