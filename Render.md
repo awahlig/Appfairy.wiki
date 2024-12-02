@@ -28,7 +28,7 @@ Only plugs can appear inside `Render`. Using any other component will result in 
 
 ## Pick up after a plug
 
-The view component is not the only one that provides HTML for `Render`. Every plug does so as well, providing the content that the plug has replaced.
+The view component is not the only one that provides HTML for `Render`. Every plug does so as well, providing the content that the plug has replaced. This allows the rendering to be split between several components.
 
 ```jsx
 import { IndexView, indexSock as sock, Render, Plug, Proxy } from "views";
