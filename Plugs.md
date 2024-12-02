@@ -67,20 +67,22 @@ Content can be replaced with any JSX, including React components.
 <Plug sock={sock.foo} element={<Foo />} />
 ```
 
-When no content is provided, the socket element is emptied.
+When no content is provided, the socket element is emptied (the content is removed from the output).
 
 ### `<Swap>`
 
 The `Swap` plug replaces not only the content but the entire socket element.
 
 ```jsx
-<Swap sock={sock.foo}>Bar</Plug>
+<Swap sock={sock.foo}>Bar</Swap>
 ```
 
 ```html
 Webflow: <div af-sock="foo">...</div>
 Output: Bar
 ```
+
+This is useful when adding placeholders in Webflow that should not appear on the page.
 
 When no replacement is provided, the socket element is removed entirely.
 
