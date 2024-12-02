@@ -168,3 +168,5 @@ The removal of the default element can itself be conditional. This example remov
     : <Swap sock={sock.user} />}
 </Render>
 ```
+
+Continue reading about advanced usage in [Render](Render).
