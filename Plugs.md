@@ -105,13 +105,13 @@ A `Proxy` plug contains a single element, called the proxy element.
 
 The proxy element can add/override attributes and content of the socket element. The `className` attribute is special - it's merged by concatenating both values.
 
-If the proxy element has no content, the content from the socket element is reused.
+If the proxy element has no content, the content from the socket element is reused (proxies are often used to add attributes without altering the content).
 
-An empty `<Proxy />` plug is allowed, it reuses the entire socket element unchanged.
+An empty `<Proxy />` plug is allowed, it reuses the entire socket element unchanged (effectively a nop).
 
 The type of the proxy element, `div` in this case, can also be changed - either to another primitive type or to a React component.
 
-If a component is used, it will be rendered with the merged properties and it will be able to further decide how to render the element.
+If a component is used, it will be rendered with the merged properties (of the proxy and the socket element) and it will be able to further decide how to render the element.
 
 A common use case for this is turning plain `a`-links into [react-router-dom's links](https://reactrouter.com/en/main/components/link) using the `Link` component.
 
