@@ -132,7 +132,7 @@ Lists can be populated by repeating a plug multiple times. This will clone the s
 
 Because empty lists should have no instances of the socket element, a socket needs to be declared as having no default value.
 
-There is no special syntax for this, it's done using an empty `Swap` plug.
+There is no special syntax for this, it's done using an empty `Swap` plug, which removes the existing socket element entirely.
 
 ```jsx
 <Render>
